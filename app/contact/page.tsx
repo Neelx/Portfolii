@@ -1,15 +1,15 @@
 "use client";
-import { Github, Mail, Twitter, Linkedin } from "lucide-react";
+import { Github, Mail, Twitter, Linkedin, FileText } from "lucide-react";
 import Link from "next/link";
 import { Navigation } from "../components/nav";
 import { Card } from "../components/card";
 
 const socials = [
 	{
-		icon: <Twitter size={20} />,
-		href: "https://x.com/neeaxel?lang=bg",
-		label: "Twitter",
-		handle: "Neelx",
+		icon: <FileText size={20} />,
+		href: "https://drive.google.com/file/d/16kf1hdFhzVKZEk7e6pBShaXwNfDw7QN-/view?usp=sharing",
+		label: "Resume",
+		handle: "Indraneel Patil",
 	},
 	{
 		icon: <Mail size={20} />,
