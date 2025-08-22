@@ -6,19 +6,18 @@ import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
   title: {
-    default: "chronark.com",
-    template: "%s | chronark.com",
+    default: "Indraneel Patil",
+    template: "",
   },
-  description: "Co-founder of unkey.dev and founder of planetfall.io",
+  description: "",
   openGraph: {
-    title: "chronark.com",
-    description:
-      "Co-founder of unkey.dev and founder of planetfall.io",
-    url: "https://chronark.com",
-    siteName: "chronark.com",
+    title: "Neelx",
+    description: "",
+    url: "https://neelx.lol",
+    siteName: "neelx.lol",
     images: [
       {
-        url: "https://chronark.com/og.png",
+        url: "https://neelx.lol/og.png",
         width: 1920,
         height: 1080,
       },

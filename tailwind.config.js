@@ -10,6 +10,9 @@ module.exports = {
 
 	theme: {
 		extend: {
+			gridTemplateColumns: {
+				'53': 'repeat(53, minmax(0, 1fr))',
+			},
 			typography: {
 				DEFAULT: {
 					css: {
@@ -41,8 +44,17 @@ module.exports = {
 				title: "title 3s ease-out forwards",
 				"fade-left": "fade-left 3s ease-in-out forwards",
 				"fade-right": "fade-right 3s ease-in-out forwards",
+				glow: "glow 2s ease-in-out infinite alternate",
 			},
 			keyframes: {
+				glow: {
+					"0%": {
+						opacity: "0%",
+					},
+					"100%": {
+						opacity: "100%",
+					},
+				},
 				"fade-in": {
 					"0%": {
 						opacity: "0%",
