@@ -9,10 +9,42 @@
   
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Prevent font size adjustment on mobile */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+
+  body {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   * {
     transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* Ensure font consistency across devices */
+  h1, h2, h3, h4, h5, h6 {
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Mobile specific optimizations */
+  @media (max-width: 768px) {
+    .font-display {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    
+    h1 {
+      font-weight: 700;
+    }
   }
 } 
 

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import Particles from "./components/particles";
-import { Github, ExternalLink, Play } from "lucide-react";
+import { Github, ExternalLink, Play, ChevronDown } from "lucide-react";
 
 // GitHub Chart Component
 const GitHubChart = ({ username }: { username: string }) => {
@@ -140,14 +140,16 @@ const experiences = [
     role: "Founding Engineer",
     period: "May 2025 - Present",
     location: "Remote",
-    logo: "/logos/20s.png"
+    logo: "/logos/20s.png",
+    description: "Joined 20s Developers as a Founding Engineer, leading product development and helping lay the groundwork for the company's engineering culture. I manage the web team, work closely with clients to understand and deliver tailored solutions, and contribute to key technical decisions and product planning to ensure scalable, high- quality outcomes."
   },
   {
     company: "Alegria - The Festival of Joy",
     role: "Web Developer", 
     period: "Nov 2024 - March 2025",
     location: "Hybrid",
-    logo: "/logos/alegria.png"
+    logo: "/logos/alegria.png",
+    description: "Led the development of the Alegria 2025 website, a central platform for managing our college's flagship festival. It enabled users to explore events, register for competitions, and book concert tickets in real time. Integrated payment gateways, interactive games, and a dynamic artist lineup to deliver a rich user experience. Added real-time winner tracking and college-wise analytics to streamline event operations. The platform supported high traffic with smooth performance and responsive design across all devices."
   }
 ];
 
@@ -203,6 +205,7 @@ const works = [
 
 export default function Home() {
   const [scrollY, setScrollY] = useState(0);
+  const [expandedExp, setExpandedExp] = useState<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -251,14 +254,13 @@ export default function Home() {
           </ul>
         </nav>
         <div className="hidden w-screen h-px md:block animate-fade-left bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0" />
-        <h1 className="py-3.5 px-0.5 z-10 text-4xl duration-1000 cursor-default animate-title font-display sm:text-6xl md:text-9xl whitespace-nowrap text-white">
+                <h1 className="text-7xl sm:text-8xl md:text-9xl lg:text-10xl xl:text-[12rem] duration-1000 bg-white cursor-default text-edge-outline animate-title font-display whitespace-nowrap bg-clip-text text-transparent bg-gradient-to-r from-zinc-200/60 to-zinc-200">
           Neelx
         </h1>
         <div className="hidden w-screen h-px md:block animate-fade-right bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0" />
-        <div className="my-16 text-center animate-fade-in">
-          <h2 className="text-sm text-zinc-500">
-            Fullstack developer<br />
-            <span className="text-zinc-400">Pune, IN</span>
+                <div className="my-16 text-center animate-fade-in">
+          <h2 className="text-lg sm:text-xl md:text-2xl text-zinc-300 tracking-tight">
+            Fullstack developer
           </h2>
         </div>
         
@@ -282,7 +284,7 @@ export default function Home() {
       >
         {/* Same particles as hero section for consistency */}
         
-        <div className="container mx-auto px-6 py-4 max-w-4xl">
+        <div className="container mx-auto px-4 sm:px-6 py-4 max-w-4xl">
           {/* Profile Introduction Section */}
           <div 
             className="mb-8 animate-fade-in-slow"
@@ -292,10 +294,10 @@ export default function Home() {
               transition: 'all 0.4s ease-out'
             }}
           >
-            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-16">
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-16">
               {/* Profile Image and Basic Info */}
               <div className="flex-shrink-0 text-center lg:text-left">
-                <div className="w-48 h-48 mx-auto lg:mx-0 mb-6 rounded-2xl overflow-hidden border-4 border-zinc-400/30 shadow-2xl shadow-zinc-400/20 hover:border-zinc-300/50 transition-all duration-500">
+                <div className="w-40 h-40 sm:w-48 sm:h-48 mx-auto lg:mx-0 mb-6 rounded-2xl overflow-hidden border-4 border-zinc-400/30 shadow-2xl shadow-zinc-400/20 hover:border-zinc-300/50 transition-all duration-500">
                   <img 
                     src="/images/neelx.png" 
                     alt="Profile" 
@@ -303,10 +305,10 @@ export default function Home() {
                   />
                 </div>
                 
-                <div className="font-display text-zinc-100 text-3xl mb-2">
+                <div className="font-display text-zinc-100 text-3xl sm:text-4xl lg:text-3xl mb-2">
                   Neelx
                 </div>
-                <div className="text-zinc-400 mb-4 font-mono text-sm">
+                <div className="text-zinc-400 mb-4 font-mono text-xs sm:text-sm">
                   {"{n-e-e-l}"}
                 </div>
                 
@@ -326,10 +328,10 @@ export default function Home() {
               {/* Main Content */}
               <div className="flex-1 space-y-8">
                 <div>
-                  <h1 className="text-4xl lg:text-5xl font-bold text-zinc-100 mb-6 font-display">
+                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-100 mb-4 sm:mb-6 font-display">
                     Hi! Welcome to my space
                   </h1>
-                  <p className="text-xl text-zinc-300 leading-relaxed mb-6">
+                  <p className="text-lg sm:text-xl text-zinc-300 leading-relaxed mb-4 sm:mb-6">
                     I love to dabble between writing code and rotating some pixels.
                   </p>
                   <p className="text-zinc-400 leading-relaxed">
@@ -354,8 +356,8 @@ export default function Home() {
               transition: 'all 0.5s ease-out'
             }}
           >
-            <h2 className="text-2xl font-bold text-zinc-100 mb-6 font-display">
-              <span className="text-zinc-500 font-mono text-lg">~/</span>github-activity
+            <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-4 sm:mb-6 font-display">
+              <span className="text-zinc-500 font-mono text-base sm:text-lg">~/</span>github-activity
             </h2>
             <div className="p-4">
               <GitHubChart username="Neelx" />
@@ -371,13 +373,16 @@ export default function Home() {
               transition: 'all 0.6s ease-out'
             }}
           >
-            <h2 className="text-2xl font-bold text-zinc-100 mb-4 font-display">
-              <span className="text-zinc-500 font-mono text-lg">~/</span>experience
+            <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-4 font-display">
+              <span className="text-zinc-500 font-mono text-base sm:text-lg">~/</span>experience
             </h2>
             <div className="space-y-3">
               {experiences.map((exp, index) => (
                 <div key={index} className="group p-3 hover:bg-zinc-900/20 transition-all duration-500 rounded-lg">
-                  <div className="flex items-start gap-3">
+                  <div 
+                    className="flex items-start gap-3 cursor-pointer"
+                    onClick={() => setExpandedExp(expandedExp === index ? null : index)}
+                  >
                     <div className="w-12 h-12 rounded-xl overflow-hidden bg-zinc-800/50 flex-shrink-0 transition-colors">
                       <img src={exp.logo} alt={exp.company} className="w-full h-full object-cover" />
                     </div>
@@ -389,32 +394,26 @@ export default function Home() {
                         <span>{exp.location}</span>
                       </div>
                     </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Communities Section */}
-          <div 
-            className="mb-8 animate-fade-in-slow"
-            style={{
-              transform: `translateY(${Math.max(0, 8 - scrollY / 30)}px)`,
-              opacity: Math.min(1, (scrollY - 400) / 300),
-              transition: 'all 0.7s ease-out'
-            }}
-          >
-            <h2 className="text-2xl font-bold text-zinc-100 mb-4 font-display">
-              <span className="text-zinc-500 font-mono text-lg">~/</span>communities
-            </h2>
-            <div className="space-y-3">
-              {communities.map((community, index) => (
-                <div key={index} className="group p-3 hover:bg-zinc-900/20 transition-all duration-500 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg overflow-hidden bg-zinc-800/50 flex-shrink-0 transition-colors">
-                      <img src={community.logo} alt="Community" className="w-full h-full object-cover" />
+                    <div className="flex-shrink-0 ml-2">
+                      <ChevronDown 
+                        className={`w-5 h-5 text-zinc-400 transition-transform duration-300 ${
+                          expandedExp === index ? 'rotate-180' : ''
+                        }`}
+                      />
                     </div>
-                    <span className="text-zinc-100 font-medium group-hover:text-white transition-colors text-sm">{community.name}</span>
+                  </div>
+                  
+                  {/* Dropdown Content */}
+                  <div 
+                    className={`overflow-hidden transition-all duration-300 ${
+                      expandedExp === index ? 'max-h-96 opacity-100 mt-3' : 'max-h-0 opacity-0'
+                    }`}
+                  >
+                    <div className="pl-15 pr-4">
+                      <p className="text-zinc-300 text-sm leading-relaxed">
+                        {exp.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -430,8 +429,8 @@ export default function Home() {
               transition: 'all 0.8s ease-out'
             }}
           >
-            <h2 className="text-2xl font-bold text-zinc-100 mb-6 font-display">
-              <span className="text-zinc-500 font-mono text-lg">~/</span>featured-works
+            <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-4 sm:mb-6 font-display">
+              <span className="text-zinc-500 font-mono text-base sm:text-lg">~/</span>featured-works
             </h2>
             <div className="space-y-6 max-w-3xl mx-auto">
               {works.map((work, index) => (
@@ -463,11 +462,8 @@ export default function Home() {
                     </div>
                   </div>
                   
-                  {/* Content Section with Blended Background */}
+                  {/* Content Section with clean background */}
                   <div className="relative">
-                    {/* Completely transparent background that blends with page */}
-                    <div className="absolute inset-0 backdrop-blur-sm" />
-                    
                     <div className="relative z-10 p-4">
                       {/* Project Title */}
                       <h3 className="text-lg font-bold text-zinc-100 mb-2 group-hover:text-white transition-colors font-display">
