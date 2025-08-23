@@ -140,25 +140,25 @@ const experiences = [
     role: "Fullstack Dev & validator ops",
     period: "Jan 2025 - Present",
     location: "Remote",
-    logo: "/favicon.png"
+    logo: "/logos/brewlabs-logo.png"
   },
   {
     company: "LogisticsNow",
     role: "Software Engineer", 
     period: "Nov 2022 - Sept 2024",
     location: "Mumbai",
-    logo: "/favicon.png"
+    logo: "/logos/logisticsnow-logo.png"
   }
 ];
 
 const communities = [
   {
     name: "Member, Superteam India",
-    logo: "/favicon.png"
+    logo: "/logos/superteam-logo.png"
   },
   {
     name: "Designer, PDF Mumbai (#1 Global)",
-    logo: "/favicon.png"
+    logo: "/logos/pdf-mumbai-logo.png"
   }
 ];
 
@@ -257,7 +257,7 @@ export default function Home() {
         <div className="hidden w-screen h-px md:block animate-fade-right bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0" />
         <div className="my-16 text-center animate-fade-in">
           <h2 className="text-sm text-zinc-500">
-            Fullstack dev<br />
+            Fullstack developer<br />
             <span className="text-zinc-400">Pune, IN</span>
           </h2>
         </div>
@@ -297,7 +297,7 @@ export default function Home() {
               <div className="flex-shrink-0 text-center lg:text-left">
                 <div className="w-48 h-48 mx-auto lg:mx-0 mb-6 rounded-2xl overflow-hidden border-4 border-zinc-400/30 shadow-2xl shadow-zinc-400/20 hover:border-zinc-300/50 transition-all duration-500">
                   <img 
-                    src="/favicon.png" 
+                    src="/images/profile.jpg" 
                     alt="Profile" 
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   />
