@@ -130,7 +130,6 @@ const GitHubChart = ({ username }: { username: string }) => {
 };
 
 const navigation = [
-  { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
   { name: "About", href: "/about" },
 ];
@@ -215,12 +214,20 @@ export default function Home() {
   }, []);
 
   // Calculate transformation values based on scroll
-  const heroOpacity = Math.max(0, 1 - scrollY / 400);
-  const heroScale = Math.max(0.5, 1 - scrollY / 800);
-  const heroTranslateY = scrollY * 0.3;
+  const heroOpacity = Math.max(0, 1 - scrollY / 600);
+  const heroScale = Math.max(0.8, 1 - scrollY / 1200);
+  const heroTranslateY = scrollY * 0.2;
 
   return (
-    <div className="min-h-screen bg-gradient-to-tl from-black via-zinc-600/20 to-black">
+    <div className="min-h-screen bg-gradient-to-tl from-black via-zinc-600/20 to-black relative">
+      {/* Global particles background */}
+      <div className="fixed inset-0 -z-20">
+        <Particles
+          className="absolute inset-0"
+          quantity={1000}
+        />
+      </div>
+      
       {/* Hero Section with scroll-based transitions */}
       <div 
         className="flex flex-col items-center justify-center min-h-screen overflow-hidden relative"
@@ -231,7 +238,7 @@ export default function Home() {
         }}
       >
         <nav className="my-16 animate-fade-in">
-          <ul className="flex items-center justify-center gap-4">
+          <ul className="flex items-center justify-center gap-10">
             {navigation.map((item) => (
               <Link
                 key={item.href}
@@ -244,10 +251,6 @@ export default function Home() {
           </ul>
         </nav>
         <div className="hidden w-screen h-px md:block animate-fade-left bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0" />
-        <Particles
-          className="absolute inset-0 -z-10 animate-fade-in"
-          quantity={100}
-        />
         <h1 className="py-3.5 px-0.5 z-10 text-4xl duration-1000 cursor-default animate-title font-display sm:text-6xl md:text-9xl whitespace-nowrap text-white">
           Neelx
         </h1>
@@ -272,25 +275,21 @@ export default function Home() {
       <div 
         className="relative z-10 min-h-screen"
         style={{ 
-          transform: `translateY(${Math.max(0, 50 - scrollY / 6)}px)`,
-          opacity: Math.min(1, scrollY / 300),
-          transition: 'all 0.3s ease-out'
+          transform: `translateY(${Math.max(0, 30 - scrollY / 8)}px)`,
+          opacity: Math.min(1, scrollY / 400),
+          transition: 'all 0.2s ease-out'
         }}
       >
-        {/* Particles for content section */}
-        <Particles
-          className="absolute inset-0 -z-10"
-          quantity={80}
-        />
+        {/* Same particles as hero section for consistency */}
         
         <div className="container mx-auto px-6 py-4 max-w-4xl">
           {/* Profile Introduction Section */}
           <div 
             className="mb-8 animate-fade-in-slow"
             style={{
-              transform: `translateY(${Math.max(0, 30 - scrollY / 10)}px)`,
-              opacity: Math.min(1, (scrollY - 50) / 200),
-              transition: 'all 0.6s ease-out'
+              transform: `translateY(${Math.max(0, 20 - scrollY / 15)}px)`,
+              opacity: Math.min(1, (scrollY - 100) / 300),
+              transition: 'all 0.4s ease-out'
             }}
           >
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-16">
@@ -350,9 +349,9 @@ export default function Home() {
           <div 
             className="mb-8 animate-slide-up"
             style={{
-              transform: `translateY(${Math.max(0, 20 - scrollY / 15)}px)`,
-              opacity: Math.min(1, (scrollY - 150) / 200),
-              transition: 'all 0.8s ease-out'
+              transform: `translateY(${Math.max(0, 15 - scrollY / 20)}px)`,
+              opacity: Math.min(1, (scrollY - 200) / 300),
+              transition: 'all 0.5s ease-out'
             }}
           >
             <h2 className="text-2xl font-bold text-zinc-100 mb-6 font-display">
@@ -367,9 +366,9 @@ export default function Home() {
           <div 
             className="mb-8 animate-fade-in-slow"
             style={{
-              transform: `translateY(${Math.max(0, 15 - scrollY / 20)}px)`,
-              opacity: Math.min(1, (scrollY - 200) / 200),
-              transition: 'all 0.9s ease-out'
+              transform: `translateY(${Math.max(0, 10 - scrollY / 25)}px)`,
+              opacity: Math.min(1, (scrollY - 300) / 300),
+              transition: 'all 0.6s ease-out'
             }}
           >
             <h2 className="text-2xl font-bold text-zinc-100 mb-4 font-display">
@@ -400,9 +399,9 @@ export default function Home() {
           <div 
             className="mb-8 animate-fade-in-slow"
             style={{
-              transform: `translateY(${Math.max(0, 10 - scrollY / 25)}px)`,
-              opacity: Math.min(1, (scrollY - 250) / 200),
-              transition: 'all 1s ease-out'
+              transform: `translateY(${Math.max(0, 8 - scrollY / 30)}px)`,
+              opacity: Math.min(1, (scrollY - 400) / 300),
+              transition: 'all 0.7s ease-out'
             }}
           >
             <h2 className="text-2xl font-bold text-zinc-100 mb-4 font-display">
@@ -426,9 +425,9 @@ export default function Home() {
           <div 
             className="mb-12 animate-slide-up"
             style={{
-              transform: `translateY(${Math.max(0, 10 - scrollY / 25)}px)`,
-              opacity: Math.min(1, (scrollY - 300) / 200),
-              transition: 'all 1s ease-out'
+              transform: `translateY(${Math.max(0, 5 - scrollY / 35)}px)`,
+              opacity: Math.min(1, (scrollY - 500) / 300),
+              transition: 'all 0.8s ease-out'
             }}
           >
             <h2 className="text-2xl font-bold text-zinc-100 mb-6 font-display">
@@ -522,7 +521,7 @@ export default function Home() {
           <div 
             className="text-center pt-8 pb-4 border-t border-zinc-800/50 animate-fade-in-slow"
             style={{
-              opacity: Math.min(1, (scrollY - 400) / 200)
+              opacity: Math.min(1, (scrollY - 600) / 300)
             }}
           >
             <p className="text-zinc-500 text-sm font-mono">
