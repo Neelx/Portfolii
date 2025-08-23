@@ -136,18 +136,18 @@ const navigation = [
 
 const experiences = [
   {
-    company: "BrewLabsHQ",
-    role: "Fullstack Dev & validator ops",
-    period: "Jan 2025 - Present",
+    company: "20s Developers",
+    role: "Founding Engineer",
+    period: "May 2025 - Present",
     location: "Remote",
-    logo: "/logos/brewlabs-logo.png"
+    logo: "/logos/20s.png"
   },
   {
-    company: "LogisticsNow",
-    role: "Software Engineer", 
-    period: "Nov 2022 - Sept 2024",
-    location: "Mumbai",
-    logo: "/logos/logisticsnow-logo.png"
+    company: "Alegria - The Festival of Joy",
+    role: "Web Developer", 
+    period: "Nov 2024 - March 2025",
+    location: "Hybrid",
+    logo: "/logos/alegria.png"
   }
 ];
 
@@ -297,7 +297,7 @@ export default function Home() {
               <div className="flex-shrink-0 text-center lg:text-left">
                 <div className="w-48 h-48 mx-auto lg:mx-0 mb-6 rounded-2xl overflow-hidden border-4 border-zinc-400/30 shadow-2xl shadow-zinc-400/20 hover:border-zinc-300/50 transition-all duration-500">
                   <img 
-                    src="/images/profile.jpg" 
+                    src="/images/neelx.png" 
                     alt="Profile" 
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   />
