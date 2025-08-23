@@ -13,7 +13,7 @@ export default function AboutPage() {
   return (
     <div className="relative min-h-screen bg-gradient-to-tl from-zinc-900/0 via-zinc-900 to-zinc-900/0">
       <Navigation />
-      <Particles className="absolute inset-0 -z-10" quantity={50} />
+      <Particles className="absolute inset-0 -z-10" quantity={1000} />
       
       <div className="container mx-auto px-6 py-24">
         <div className="max-w-4xl mx-auto">
