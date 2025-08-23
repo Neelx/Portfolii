@@ -10,6 +10,12 @@ export const metadata: Metadata = {
     template: "",
   },
   description: "",
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 1,
+    userScalable: false,
+  },
   openGraph: {
     title: "Neelx",
     description: "",
@@ -47,11 +53,15 @@ export const metadata: Metadata = {
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: 'swap',
+  preload: true,
 });
 
 const calSans = LocalFont({
   src: "../public/fonts/CalSans-SemiBold.ttf",
   variable: "--font-calsans",
+  display: 'swap',
+  preload: true,
 });
 
 export default function RootLayout({
