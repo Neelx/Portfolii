@@ -329,7 +329,7 @@ export default function Home() {
                     Hi! Welcome to my space
                   </h1>
                   <p className="text-lg sm:text-xl text-zinc-300 leading-relaxed mb-4 sm:mb-6">
-                    I love to dabble between writing code and rotating some pixels.
+                    I turn <span className="text-zinc-100 font-medium">caffeine</span> into commits, mockups into code, and deadlines into creative excuses.
                   </p>
                   <p className="text-zinc-400 leading-relaxed">
                     Currently building the future at <span className="text-zinc-100 font-medium">BrewLabsHQ</span> as a fullstack developer, 
