@@ -332,10 +332,7 @@ export default function Home() {
                     I turn <span className="text-zinc-100 font-medium">caffeine</span> into commits, mockups into code, and deadlines into creative excuses.
                   </p>
                   <p className="text-zinc-400 leading-relaxed">
-                    Currently building the future at <span className="text-zinc-100 font-medium">BrewLabsHQ</span> as a fullstack developer, 
-                    where I architect scalable web3 solutions and manage validator operations. 
-                    When I'm not deep in code, you'll find me crafting pixel-perfect designs 
-                    and exploring the endless possibilities of modern web technologies.
+                    As a <span className="text-zinc-100 font-medium"> Founding Engineer at 20s Developers</span>, I help lay the technical groundwork for our products —  building full-stack applications that drive our vision forward. Outside of work, I pursue my passion for music as a DJ, finding balance between creating with code and creating with sound.
                   </p>
                 </div>
 
