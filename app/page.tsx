@@ -308,9 +308,6 @@ export default function Home() {
                 <div className="font-display text-zinc-100 text-3xl sm:text-4xl lg:text-3xl mb-2">
                   Neelx
                 </div>
-                <div className="text-zinc-400 mb-4 font-mono text-xs sm:text-sm">
-                  {"{n-e-e-l}"}
-                </div>
                 
                 <div className="flex justify-center lg:justify-start gap-3 mb-6">
                   {["twt", "gh", "design", "li", "mail"].map((social) => (
