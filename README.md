@@ -12,7 +12,7 @@ My personal website, built with [Next.js](https://nextjs.org/), [Tailwind CSS](h
 
 ## Running Locally
 
-
+u
 ```sh-session
 git clone https://github.com/chronark/chronark.com.git
 cd chronark.com
