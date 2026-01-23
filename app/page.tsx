@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Particles from "./components/particles";
 import { Github, ExternalLink, Play, ChevronDown } from "lucide-react";
@@ -166,44 +167,45 @@ const communities = [
 
 const works = [
   { 
-    name: "Chronark.com", 
-    description: "A modern portfolio website built with Next.js, featuring smooth animations and a clean design. Showcases projects and personal brand effectively.",
-    videoUrl: "/videos/chronark-demo.mp4", // You'll need to add actual video files
-    githubUrl: "https://github.com/Neelx/chronark.com",
-    websiteUrl: "https://chronark.com",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
-    href: "/projects/chronark-com" 
+    name: "Alegria", 
+    description: "A modern college festival website for Alegria 2025. Features event listings, competition registrations, concert ticketing, and real-time updates.",
+    videoUrl: "/videos/alegria.mov", // You'll need to add actual video files
+    // githubUrl: "https://github.com/Neelx/alegria-2025",
+    websiteUrl: "https://alegria-2025.vercel.app/",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
+    // href: "/projects/chronark-com" 
   },
   { 
-    name: "EnvShare", 
-    description: "Secure environment variable sharing platform. Share sensitive configuration data safely with time-limited access and encryption.",
-    videoUrl: "/videos/envshare-demo.mp4",
-    githubUrl: "https://github.com/Neelx/envshare",
-    websiteUrl: "https://envshare.dev",
-    tags: ["React", "Node.js", "Encryption"],
+    name: "Tradeee", 
+    description: "Trading Platform for Stocks, Crypto, and Forex. Real-time market data, advanced charting tools, and seamless order execution in one app.",
+    videoUrl: "/videos/tradeee.mov",
+    // githubUrl: "https://github.com/Neelx/envshare",
+    websiteUrl: "https://trade-sim-puce.vercel.app/",
+    tags: ["Next.js", "Tailwind", "NodeJs" ],
     href: "/projects/envshare" 
   },
   { 
-    name: "Highstorm", 
-    description: "Real-time analytics and monitoring dashboard. Track application performance with beautiful visualizations and instant alerts.",
-    videoUrl: "/videos/highstorm-demo.mp4",
-    githubUrl: "https://github.com/Neelx/highstorm",
-    websiteUrl: "https://highstorm.app",
-    tags: ["React", "Analytics", "Real-time"],
+    name: "Lakshya Health", 
+    description: "AI-powered analytics platform for healthcare providers. Monitor patient data, predict health trends, and optimize care with real-time insights.",
+    videoUrl: "/videos/lakshya.mov",
+    // githubUrl: "https://github.com/Neelx/highstorm",
+    // websiteUrl: "https://highstorm.app",
+    tags: ["React", "Python", "AI"],
     href: "/projects/highstorm" 
   },
   { 
-    name: "Unkey", 
-    description: "API key management platform for developers. Generate, manage, and monitor API keys with advanced security features and analytics.",
-    videoUrl: "/videos/unkey-demo.mp4",
+    name: "LensLove", 
+    description: "Chatting application to discover your feelings through AI-generated images. Share your emotions visually and connect with others on a deeper level.",
+    videoUrl: "/videos/lenslove.mov",
     githubUrl: "https://github.com/Neelx/unkey",
-    websiteUrl: "https://unkey.dev",
-    tags: ["API", "Security", "Dashboard"],
+    websiteUrl: "https://lenslove.vercel.app/",
+    tags: ["Next.js", "TypeScript", "Tailwind", "API"],
     href: "/projects/unkey" 
   }
 ];
 
 export default function Home() {
+  const router = useRouter();
   const [scrollY, setScrollY] = useState(0);
   const [expandedExp, setExpandedExp] = useState<number | null>(null);
 
@@ -426,20 +428,55 @@ export default function Home() {
             <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-4 sm:mb-6 font-display">
               <span className="text-zinc-500 font-mono text-base sm:text-lg">~/</span>featured-works
             </h2>
-            <div className="space-y-6 max-w-3xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {works.map((work, index) => (
+                (() => {
+                  const hasWebsite = Boolean(work.websiteUrl);
+                  const hasHref = Boolean(work.href);
+                  const hasGithub = Boolean(work.githubUrl);
+                  const isClickable = hasWebsite || hasHref;
+
+                  const openCard = () => {
+                    if (hasWebsite && work.websiteUrl) {
+                      window.open(work.websiteUrl, "_blank", "noopener,noreferrer");
+                      return;
+                    }
+                    if (hasHref && work.href) {
+                      router.push(work.href);
+                    }
+                  };
+
+                  return (
                 <div
                   key={index}
-                  className="group rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-zinc-500/20 hover:-translate-y-2 transition-all duration-500"
+                  className={`group rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-zinc-500/20 hover:-translate-y-2 transition-all duration-500 ${
+                    isClickable ? "cursor-pointer" : "cursor-default"
+                  }`}
+                  role={isClickable ? "link" : undefined}
+                  tabIndex={isClickable ? 0 : -1}
+                  onClick={isClickable ? openCard : undefined}
+                  onKeyDown={
+                    isClickable
+                      ? (e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            openCard();
+                          }
+                        }
+                      : undefined
+                  }
                 >
                   {/* Video Preview Section */}
                   <div className="relative aspect-[16/9] bg-gradient-to-br from-zinc-800/50 to-zinc-900/80 overflow-hidden">
-                    {/* Video Placeholder with beautiful gradient */}
-                    <div className="w-full h-full bg-gradient-to-br from-blue-400/20 via-purple-500/10 to-cyan-400/20 flex items-center justify-center relative">
-                      {/* Subtle pattern overlay */}
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]" />
-                      <Play className="w-6 h-6 text-white/80 group-hover:text-white transition-colors relative z-10" />
-                    </div>
+                    {/* Actual Video Element - Autoplays */}
+                    <video
+                      src={work.videoUrl}
+                      className="w-full h-full object-cover"
+                      muted
+                      loop
+                      playsInline
+                      autoPlay
+                    />
                     
                     {/* Modern Tags */}
                     <div className="absolute top-3 left-3 z-20">
@@ -470,39 +507,38 @@ export default function Home() {
                       </p>
                       
                       {/* Action Buttons */}
-                      {/* <div className="flex items-center gap-2">
-                        <a
-                          href={work.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1 px-3 py-1.5 bg-zinc-800/70 border border-zinc-600/50 rounded-lg text-zinc-300 hover:text-white hover:border-zinc-500/70 hover:bg-zinc-700/70 transition-all duration-300 text-xs font-medium backdrop-blur-sm"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <Github className="w-3 h-3" />
-                          Code
-                        </a>
-                        
-                        <a
-                          href={work.websiteUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1 px-3 py-1.5 bg-white/90 border border-white/20 rounded-lg text-zinc-900 hover:bg-white hover:shadow-lg transition-all duration-300 text-xs font-semibold"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <ExternalLink className="w-3 h-3" />
-                          Live
-                        </a>
-                        
-                        <Link
-                          href={work.href}
-                          className="text-zinc-400 hover:text-zinc-200 transition-colors text-xs ml-auto font-medium"
-                        >
-                          Details →
-                        </Link>
-                      </div> */}
+                      <div className="flex items-center gap-2">
+                        {hasGithub && work.githubUrl ? (
+                          <a
+                            href={work.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 px-3 py-1.5 bg-zinc-800/70 border border-zinc-600/50 rounded-lg text-zinc-300 hover:text-white hover:border-zinc-500/70 hover:bg-zinc-700/70 transition-all duration-300 text-xs font-medium backdrop-blur-sm"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <Github className="w-3 h-3" />
+                            Code
+                          </a>
+                        ) : null}
+
+                        {hasWebsite && work.websiteUrl ? (
+                          <a
+                            href={work.websiteUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 px-3 py-1.5 bg-white/90 border border-white/20 rounded-lg text-zinc-900 hover:bg-white hover:shadow-lg transition-all duration-300 text-xs font-semibold"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <ExternalLink className="w-3 h-3" />
+                            Live
+                          </a>
+                        ) : null}
+                      </div>
                     </div>
                   </div>
                 </div>
+                  );
+                })()
               ))}
             </div>
           </div>
