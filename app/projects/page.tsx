@@ -6,7 +6,10 @@ import { Card } from "../components/card";
 import { ExternalLink, Github, Play, Eye } from "lucide-react";
 import { Redis } from "@upstash/redis";
 
-const redis = Redis.fromEnv();
+// Only create Redis client if environment variables are set
+const redis = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
+  ? Redis.fromEnv()
+  : null;
 
 export const revalidate = 60;
 
@@ -88,14 +91,21 @@ const ProjectCard = ({ project, views }: { project: any; views: number }) => {
 };
 
 export default async function ProjectsPage() {
-  const views = (
-    await redis.mget<number[]>(
-      ...allProjects.map((p) => ["pageviews", "projects", p.slug].join(":")),
-    )
-  ).reduce((acc, v, i) => {
-    acc[allProjects[i].slug] = v ?? 0;
-    return acc;
-  }, {} as Record<string, number>);
+  let views: Record<string, number> = {};
+  
+  if (redis) {
+    try {
+      const viewsArray = await redis.mget<number[]>(
+        ...allProjects.map((p) => ["pageviews", "projects", p.slug].join(":")),
+      );
+      views = viewsArray.reduce((acc, v, i) => {
+        acc[allProjects[i].slug] = v ?? 0;
+        return acc;
+      }, {} as Record<string, number>);
+    } catch (error) {
+      console.error("Failed to fetch views from Redis:", error);
+    }
+  }
 
   const publishedProjects = allProjects
     .filter((p) => p.published)
