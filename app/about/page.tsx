@@ -69,7 +69,7 @@ export default function AboutPage() {
                   View my work
                 </Link>
                 <a 
-                  href="#"
+                  href="https://drive.google.com/file/d/16kf1hdFhzVKZEk7e6pBShaXwNfDw7QN-/view?usp=sharing"
                   className="flex items-center gap-2 px-8 py-3 border border-zinc-700 text-zinc-300 rounded-lg hover:border-zinc-600 hover:text-zinc-200 transition-colors duration-200"
                 >
                   <Download className="w-4 h-4" />
