@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Particles from "./components/particles";
 import { Github, ExternalLink, Play, ChevronDown } from "lucide-react";
+import { featuredWorks as works } from "./data/featured-works";
 
 // GitHub Chart Component
 const GitHubChart = ({ username }: { username: string }) => {
@@ -165,45 +166,6 @@ const communities = [
   }
 ];
 
-const works = [
-  { 
-    name: "Alegria", 
-    description: "A modern college festival website for Alegria 2025. Features event listings, competition registrations, concert ticketing, and real-time updates.",
-    videoUrl: "/videos/alegria.mov", // You'll need to add actual video files
-    // githubUrl: "https://github.com/Neelx/alegria-2025",
-    websiteUrl: "https://alegria-2025.vercel.app/",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
-    // href: "/projects/chronark-com" 
-  },
-  { 
-    name: "Tradeee", 
-    description: "Trading Platform for Stocks, Crypto, and Forex. Real-time market data, advanced charting tools, and seamless order execution in one app.",
-    videoUrl: "/videos/tradeee.mov",
-    // githubUrl: "https://github.com/Neelx/envshare",
-    websiteUrl: "https://trade-sim-puce.vercel.app/",
-    tags: ["Next.js", "Tailwind", "NodeJs" ],
-    href: "/projects/envshare" 
-  },
-  { 
-    name: "Lakshya Health", 
-    description: "AI-powered analytics platform for healthcare providers. Monitor patient data, predict health trends, and optimize care with real-time insights.",
-    videoUrl: "/videos/lakshya.mov",
-    // githubUrl: "https://github.com/Neelx/highstorm",
-    // websiteUrl: "https://highstorm.app",
-    tags: ["React", "Python", "AI"],
-    href: "/projects/highstorm" 
-  },
-  { 
-    name: "LensLove", 
-    description: "Chatting application to discover your feelings through AI-generated images. Share your emotions visually and connect with others on a deeper level.",
-    videoUrl: "/videos/lenslove.mov",
-    githubUrl: "https://github.com/Neelx/unkey",
-    websiteUrl: "https://lenslove.vercel.app/",
-    tags: ["Next.js", "TypeScript", "Tailwind", "API"],
-    href: "/projects/unkey" 
-  }
-];
-
 export default function Home() {
   const router = useRouter();
   const [scrollY, setScrollY] = useState(0);
@@ -315,7 +277,7 @@ export default function Home() {
                   {["twt", "gh", "design", "li", "mail"].map((social) => (
                     <Link
                       key={social}
-                      href="#"
+                      href="/"
                       className="px-3 py-1 text-xs bg-zinc-800/50 text-zinc-400 rounded-full border border-zinc-700/50 hover:border-zinc-500/50 hover:text-zinc-100 transition-all duration-300 font-mono"
                     >
                       {social}
