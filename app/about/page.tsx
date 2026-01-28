@@ -29,34 +29,27 @@ export default function AboutPage() {
             {/* Main Paragraph Content */}
             <div className="max-w-3xl mx-auto">
               <p className="text-lg leading-relaxed text-zinc-300 text-justify mb-6">
-                With <strong className="text-white">5+ years of experience</strong> building performant frontends and scalable backends, I specialize in creating 
-                appealing digital experiences using <strong className="text-white">React, Next.js, TypeScript, and Node.js</strong>. Throughout my career, 
-                I've worn multiple hats as a developer, product designer, and technical lead, working across diverse projects from startups to enterprise solutions.
+                I’m a <strong className="text-white">full-stack developer</strong> focused on building high-impact, scalable web applications with <strong className="text-white">Next.js, TypeScript</strong>, and <strong className="text-white">AI-powered features</strong>. I enjoy crafting clean, performant systems that balance thoughtful design with solid engineering—whether that means building responsive user interfaces, robust backend APIs, or real-time and intelligent product features.
               </p>
 
               <p className="text-lg leading-relaxed text-zinc-300 text-justify mb-6">
-                Currently, I enjoy diving deep into the <strong className="text-white">modern web ecosystem</strong>, building products for my side projects 
-                and switching between my freelancing work. With my continuous learning and growth mindset, I've shaped my skills in 
-                <strong className="text-white"> React, Next.js, TypeScript, Python, and the MERN Stack</strong>, delivering applications that serve millions of users worldwide.
+                I hold a <strong className="text-white">B.Tech in Computer Engineering</strong> from <strong className="text-white">Pillai College of Engineering</strong>, where I built a strong foundation in software development and problem-solving. Since then, I’ve been actively working across modern web technologies, exploring both product-driven development and hands-on engineering through projects, freelancing, and continuous experimentation.
               </p>
 
               <p className="text-lg leading-relaxed text-zinc-300 text-justify mb-6">
-                I'm well versed with <strong className="text-white">modern development tools and practices</strong> - from App Router and server actions in Next.js, 
-                to building scalable APIs with Express and Node.js. I'm currently exploring <strong className="text-white">TypeScript, PostgreSQL, MongoDB, Docker, 
-                Redis, Kafka, and Prisma</strong> to expand my full-stack capabilities.
+                My work spans the full development lifecycle—from designing intuitive UIs and managing client-side state to building scalable APIs and integrating AI-driven functionalities. I’m particularly comfortable in the modern JavaScript ecosystem, working with <strong className="text-white">React</strong>, <strong className="text-white">Next.js (App Router & Server Actions)</strong>, <strong className="text-white">TypeScript</strong>, <strong className="text-white">Node.js</strong>, and related tooling to deliver fast, reliable applications.
               </p>
 
               <p className="text-lg leading-relaxed text-zinc-300 text-justify mb-6">
-                For <strong className="text-white">UI/UX and design</strong>, I work with Figma, Tailwind CSS, and React Motion libraries to create polished, 
-                responsive interfaces. On the technical side, I'm comfortable with the entire development lifecycle - from client-side interactions 
-                and state management to building robust APIs and database architectures.
+                On the backend and infrastructure side, I enjoy designing clean architectures and exploring technologies like <strong className="text-white">PostgreSQL</strong>, <strong className="text-white">MongoDB</strong>, <strong className="text-white">Prisma</strong>, <strong className="text-white">Docker</strong>, <strong className="text-white">Redis</strong>, and real-time systems to improve performance and scalability.
+              </p>
+
+              <p className="text-lg leading-relaxed text-zinc-300 text-justify mb-6">
+                For <strong className="text-white">UI/UX</strong>, I work with <strong className="text-white">Tailwind CSS</strong>, <strong className="text-white">Figma</strong>, and animation libraries to build polished, responsive experiences that feel seamless to users.
               </p>
 
               <p className="text-lg leading-relaxed text-zinc-300 text-justify mb-8">
-                I hold a <strong className="text-white">Master's degree in Computer Science from Stanford University</strong> and a 
-                <strong className="text-white"> Bachelor's in Software Engineering from MIT</strong>. I'm also learning Rust to expand my knowledge 
-                and build more efficient systems. When I'm not coding, you'll find me contributing to open source projects, mentoring developers, 
-                or exploring cutting-edge technologies that solve real-world problems.
+                I’m driven by a strong learning mindset and a curiosity for emerging technologies—especially at the intersection of <strong className="text-white">AI</strong> and web development. Whether it’s launching a product from scratch, scaling an existing system, or solving complex technical challenges, I aim to deliver simple, elegant solutions that create real value.
               </p>
 
               {/* CTA Buttons */}
