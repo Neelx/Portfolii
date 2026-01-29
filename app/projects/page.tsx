@@ -158,9 +158,9 @@ export default async function ProjectsPage() {
         
         {/* Featured Projects Section */}
         <div className="mb-12">
-          <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-6 font-display text-center">
+          {/* <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-6 font-display text-center">
             <span className="text-zinc-500 font-mono text-base sm:text-lg">~/</span>featured-projects
-          </h2>
+          </h2> */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto">
           {featuredWorks.map((work) => (
             <ProjectCard
