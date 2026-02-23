@@ -18,12 +18,12 @@ export const featuredWorks: FeaturedWork[] = [
 		tags: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
 	},
 	{
-		name: "Tradeee",
+		name: "LyfeSync",
 		description:
-			"Trading Platform for Stocks, Crypto, and Forex. Real-time market data, advanced charting tools, and seamless order execution in one app.",
-		videoUrl: "/videos/tradeee.mov",
-		websiteUrl: "https://trade-sim-puce.vercel.app/",
-		tags: ["Next.js", "Tailwind", "NodeJs"],
+			"Master your daily life with an all-in-one platform. Seamlessly manage tasks, track expenses, organize files, schedule events, and get AI-powered assistance—all designed to sync with your lifestyle.",
+		videoUrl: "/videos/LyfeSync.mov",
+		websiteUrl: "https://lyfesync.drasticcoder.in",
+		tags: ["Next.js", "Cloudinary", "Redis"],
 		href: "/projects/envshare",
 	},
 	{
@@ -35,13 +35,12 @@ export const featuredWorks: FeaturedWork[] = [
 		href: "/projects/highstorm",
 	},
 	{
-		name: "LensLove",
+		name: "Tradeee",
 		description:
-			"Chatting application to discover your feelings through AI-generated images. Share your emotions visually and connect with others on a deeper level.",
-		videoUrl: "/videos/lenslove.mov",
-		githubUrl: "https://github.com/Neelx/unkey",
-		websiteUrl: "https://lenslove.vercel.app/",
-		tags: ["Next.js", "TypeScript", "Tailwind", "API"],
-		href: "/projects/unkey",
+			"Trading Platform for Stocks, Crypto, and Forex. Real-time market data, advanced charting tools, and seamless order execution in one app.",
+		videoUrl: "/videos/tradeee.mov",
+		websiteUrl: "https://trade-sim-puce.vercel.app/",
+		tags: ["Next.js", "Tailwind", "NodeJs"],
+		href: "/projects/envshare",
 	},
 ];
