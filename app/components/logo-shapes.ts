@@ -2,9 +2,11 @@
  * Six procedural chrome logo shapes. One is picked per day (IST), so the
  * homepage logo changes automatically every day.
  *
- * Preview any shape with ?logo=1 … ?logo=6 in the URL.
+ * Preview any shape with ?logo=1 … ?logo=6 in the URL (handled in use-logo.tsx).
+ * Keep this list in the same order as LOGO_NAMES in ./logo-meta.ts.
  */
 import * as THREE from "three";
+import { LOGO_NAMES } from "./logo-meta";
 
 export type LogoShape = {
 	name: string;
@@ -75,7 +77,7 @@ const spline = (pts: number[][], closed = false) =>
 
 export const LOGO_SHAPES: LogoShape[] = [
 	{
-		name: "Loop",
+		name: LOGO_NAMES[0],
 		build: () =>
 			variableTube(
 				new Param((a, o) =>
@@ -90,7 +92,7 @@ export const LOGO_SHAPES: LogoShape[] = [
 			),
 	},
 	{
-		name: "Flow",
+		name: LOGO_NAMES[1],
 		build: () =>
 			variableTube(
 				spline([
@@ -110,7 +112,7 @@ export const LOGO_SHAPES: LogoShape[] = [
 			),
 	},
 	{
-		name: "Infinity",
+		name: LOGO_NAMES[2],
 		build: () =>
 			variableTube(
 				new Param((a, o) => {
@@ -122,7 +124,7 @@ export const LOGO_SHAPES: LogoShape[] = [
 			),
 	},
 	{
-		name: "Knot",
+		name: LOGO_NAMES[3],
 		build: () =>
 			variableTube(
 				new Param((a, o) => {
@@ -136,7 +138,7 @@ export const LOGO_SHAPES: LogoShape[] = [
 			),
 	},
 	{
-		name: "Coil",
+		name: LOGO_NAMES[4],
 		build: () =>
 			variableTube(
 				new Param((a, o) => {
@@ -150,7 +152,7 @@ export const LOGO_SHAPES: LogoShape[] = [
 			),
 	},
 	{
-		name: "Bloom",
+		name: LOGO_NAMES[5],
 		build: () =>
 			variableTube(
 				new Param((a, o) => {
@@ -162,21 +164,3 @@ export const LOGO_SHAPES: LogoShape[] = [
 			),
 	},
 ];
-
-const DAY_MS = 86_400_000;
-const IST_OFFSET_MS = 5.5 * 3_600_000;
-
-/** Same index for everyone during an Indian calendar day; rolls over at midnight IST. */
-export function dailyIndex(count: number, now = Date.now()) {
-	const day = Math.floor((now + IST_OFFSET_MS) / DAY_MS);
-	return ((day % count) + count) % count;
-}
-
-/** Honour ?logo=N (1-based) for previewing, otherwise use today's shape. */
-export function pickLogoIndex(count: number) {
-	if (typeof window !== "undefined") {
-		const q = Number(new URLSearchParams(window.location.search).get("logo"));
-		if (Number.isInteger(q) && q >= 1 && q <= count) return q - 1;
-	}
-	return dailyIndex(count);
-}
