@@ -77,6 +77,7 @@ function LazyVideo({ src, poster }: { src: string; poster?: string }) {
 
 export default function Home() {
 	const [revealed, setRevealed] = useState(false);
+	const [playerOn, setPlayerOn] = useState(false);
 	const tapTimer = useRef<ReturnType<typeof setTimeout>>();
 
 	// Touch: a tap on the EE reveals the logo for a few seconds, then the letters come back.
@@ -343,17 +344,29 @@ export default function Home() {
 							</a>
 						</div>
 					</div>
-					{/* Spotify preview player (loads only when scrolled near) */}
+					{/* Spotify preview player: only loaded when asked for, so it never stalls scrolling */}
 					<div className="mt-8 border-2 border-ink bg-ink p-1 shadow-[4px_4px_0_#111]">
-						<iframe
-							title={`${shoutout.name} on Spotify`}
-							src={`https://open.spotify.com/embed/${shoutout.spotifyEmbed}?utm_source=generator&theme=0`}
-							width="100%"
-							height="352"
-							loading="lazy"
-							allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-							className="block w-full"
-						/>
+						{playerOn ? (
+							<iframe
+								title={`${shoutout.name} on Spotify`}
+								src={`https://open.spotify.com/embed/${shoutout.spotifyEmbed}?utm_source=generator&theme=0`}
+								width="100%"
+								height="352"
+								allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+								className="block w-full"
+							/>
+						) : (
+							<button
+								type="button"
+								onClick={() => setPlayerOn(true)}
+								className="group flex h-[120px] w-full items-center justify-center gap-4 text-paper"
+							>
+								<span className="flex h-12 w-12 items-center justify-center bg-pink text-ink font-pixel text-2xl transition-transform group-hover:scale-110">
+									▶
+								</span>
+								<span className="font-pixel text-xl md:text-2xl">play {shoutout.name.split(" ")[0].toLowerCase()}&apos;s top tracks</span>
+							</button>
+						)}
 					</div>
 				</Reveal>
 			</section>

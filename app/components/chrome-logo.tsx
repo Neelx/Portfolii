@@ -117,6 +117,10 @@ export default function ChromeLogo({
 	const [index, setIndex] = useState<number | null>(null);
 	const wrap = useRef<HTMLDivElement>(null);
 	const [visible, setVisible] = useState(true);
+	// touch devices: a little less sharpness, a lot smoother
+	const [coarse] = useState(
+		() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches,
+	);
 
 	useEffect(() => {
 		const el = wrap.current;
@@ -158,7 +162,7 @@ export default function ChromeLogo({
 		<div ref={wrap} className={className}>
 			<Canvas
 				// cap pixel density: 1.5x looks identical on chrome, ~45% less GPU work than 2x
-				dpr={[1, 1.5]}
+				dpr={coarse ? [1, 1.25] : [1, 1.5]}
 				// stop rendering entirely when the hero is off-screen or the tab is hidden
 				frameloop={visible ? "always" : "never"}
 				performance={{ min: 0.6 }}
