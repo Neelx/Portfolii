@@ -36,4 +36,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.contentlayer_backup_pre_revamp/
+.contentlayer
+_backup_pre_revamp/
+
