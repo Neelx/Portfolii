@@ -23,29 +23,53 @@ const services: { icon: PixelIconName; title: string; body: string }[] = [
 	{ icon: "note", title: "after hours", body: "Tech house on repeat, and slowly learning to mix it myself. Total beginner, having fun." },
 ];
 
-function LazyVideo({ src }: { src: string }) {
+function LazyVideo({ src, poster }: { src: string; poster?: string }) {
 	const ref = useRef<HTMLVideoElement>(null);
+	const [load, setLoad] = useState(false);
 	useEffect(() => {
 		const v = ref.current;
 		if (!v) return;
-		const io = new IntersectionObserver(
+		const quiet =
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+			// @ts-ignore — Save-Data hint (Chrome/Android)
+			navigator.connection?.saveData;
+		// start downloading a little before the card scrolls into view
+		const near = new IntersectionObserver(
+			([e]) => {
+				if (e.isIntersecting && !quiet) {
+					setLoad(true);
+					near.disconnect();
+				}
+			},
+			{ rootMargin: "300px 0px" },
+		);
+		// only play while actually on screen
+		const onScreen = new IntersectionObserver(
 			([e]) => {
 				if (e.isIntersecting) v.play().catch(() => {});
 				else v.pause();
 			},
 			{ threshold: 0.25 },
 		);
-		io.observe(v);
-		return () => io.disconnect();
+		near.observe(v);
+		onScreen.observe(v);
+		return () => {
+			near.disconnect();
+			onScreen.disconnect();
+		};
 	}, []);
 	return (
 		<video
 			ref={ref}
-			src={src}
+			src={load ? src : undefined}
+			poster={poster}
 			muted
 			loop
 			playsInline
-			preload="metadata"
+			autoPlay={load}
+			preload="none"
+			width={1280}
+			height={832}
 			className="h-full w-full object-cover"
 		/>
 	);
@@ -198,7 +222,7 @@ export default function Home() {
 											className="group block"
 										>
 											<div className="relative aspect-[16/10] overflow-hidden border-2 border-ink bg-white shadow-[6px_6px_0_#111] transition-all duration-150 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-[10px_10px_0_#111]">
-												<LazyVideo src={w.videoUrl} />
+												<LazyVideo src={w.videoUrl} poster={w.posterUrl} />
 												<span className="absolute left-0 top-0 bg-ink text-paper label px-2 py-1">
 													{String(i + 1).padStart(2, "0")}
 												</span>

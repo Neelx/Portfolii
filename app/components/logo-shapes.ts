@@ -15,7 +15,7 @@ export type LogoShape = {
 function variableTube(
 	curve: THREE.Curve<THREE.Vector3>,
 	radius: (t: number) => number,
-	{ segments = 500, radial = 40, closed = false } = {},
+	{ segments = 360, radial = 28, closed = false } = {},
 ) {
 	const frames = curve.computeFrenetFrames(segments, closed);
 	const positions: number[] = [];
@@ -132,7 +132,7 @@ export const LOGO_SHAPES: LogoShape[] = [
 					return o.set(r * Math.cos(p * a), r * Math.sin(p * a), 0.35 * Math.sin(q * a));
 				}),
 				(t) => 0.075 + 0.025 * Math.sin(t * Math.PI * 10),
-				{ segments: 900, closed: true },
+				{ segments: 640, closed: true },
 			),
 	},
 	{
