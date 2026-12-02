@@ -29,23 +29,29 @@ export default function AboutPage() {
 
 					<div className="md:col-span-8 space-y-6 font-sans text-base md:text-lg leading-relaxed">
 						<p>
-							I&apos;m a <Hl>full-stack developer</Hl> focused on high-impact, scalable web applications with
-							Next.js, TypeScript and AI-powered features. I like clean, performant systems that balance thoughtful
-							design with solid engineering: responsive interfaces, robust APIs, and real-time, intelligent product
-							features.
+							I&apos;m a <Hl>full-stack developer</Hl> who builds scalable web applications end to end: Spring
+							Boot and Node.js services, PostgreSQL and Redis underneath, fast Next.js front-ends on top, all
+							running on AWS. I like clean, performant systems where thoughtful design meets solid engineering.
 						</p>
 						<p>
-							I hold a <Hl>B.Tech in Computer Engineering</Hl> from Pillai College of Engineering, and since then
-							I&apos;ve worked across modern web tech through products, freelancing and constant experimentation.
+							Right now I&apos;m a <Hl>software engineer at Eklogi Consulting</Hl>, building cloud-native
+							full-stack applications for clients. Before that I was the founding engineer at 20s Developers,
+							where I led the web team, worked directly with clients and helped set the technical direction for
+							our products.
 						</p>
 						<p>
-							My work spans the full lifecycle: intuitive UIs and client state, scalable APIs, and AI integrations,
-							mostly in React, Next.js (App Router &amp; Server Actions), TypeScript and Node.js. On the backend I
-							reach for Java and Spring Boot, PostgreSQL, Prisma, Redis and Docker on AWS; for UI, Tailwind and motion.
+							On the backend I work with Java and Spring Boot, Node.js and TypeScript, with PostgreSQL, Prisma and
+							Redis for data. I ship with Docker and Nginx on AWS, and on the front end I build with React,
+							Next.js and Tailwind.
 						</p>
 						<p>
-							I&apos;m most curious about where <Hl>AI meets the web</Hl>, and I&apos;m happiest launching something
-							from scratch, scaling what exists, or untangling a hard problem into something simple.
+							I hold a <Hl>B.Tech in Computer Engineering</Hl> from Pillai College of Engineering. I&apos;m
+							happiest launching something from scratch, scaling what already exists, or untangling a hard problem
+							into something simple, and I&apos;m curious about where AI meets the web.
+						</p>
+						<p>
+							Off the clock it&apos;s tech house on repeat, and I&apos;m slowly learning to mix it myself. Total
+							beginner, having fun.
 						</p>
 
 						<div className="flex flex-wrap gap-2 pt-4">
