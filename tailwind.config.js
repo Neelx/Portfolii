@@ -10,6 +10,12 @@ module.exports = {
 
 	theme: {
 		extend: {
+			colors: {
+				paper: "var(--paper)",
+				pink: "var(--pink)",
+				ink: "var(--ink)",
+				leaf: "var(--leaf)",
+			},
 			gridTemplateColumns: {
 				'53': 'repeat(53, minmax(0, 1fr))',
 			},
@@ -32,8 +38,10 @@ module.exports = {
 				},
 			},
 			fontFamily: {
-				sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
-				display: ["var(--font-calsans)"],
+				sans: ['"Inter Tight Variable"', ...defaultTheme.fontFamily.sans],
+				display: ['"Pixelify Sans"', ...defaultTheme.fontFamily.sans],
+				pixel: ['"Pixelify Sans"', ...defaultTheme.fontFamily.sans],
+				pixelsm: ['Silkscreen', ...defaultTheme.fontFamily.mono],
 			},
 			fontSize: {
 				'xs': ['0.75rem', { lineHeight: '1rem' }],
