@@ -1,526 +1,386 @@
 "use client";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
-import Particles from "./components/particles";
-import { Github, ExternalLink, Play, ChevronDown } from "lucide-react";
-import { featuredWorks as works } from "./data/featured-works";
+import { useEffect, useRef, useState } from "react";
+import { SiteHeader } from "./components/site-header";
+import { Reveal } from "./components/reveal";
+import { GitHubActivity } from "./components/github-activity";
+import { PixelCloud, PixelEdge, PixelFlower, PixelIcon, type PixelIconName } from "./components/pixel";
+import type { LogoInfo } from "./components/chrome-logo";
+import { featuredWorks } from "./data/featured-works";
+import { communities, experiences, shoutout, site, socials, stack } from "./data/site";
 
-// GitHub Chart Component
-const GitHubChart = ({ username }: { username: string }) => {
-  const [contributions, setContributions] = useState<number[][]>([]);
-  const [loading, setLoading] = useState(true);
-  const [totalContributions, setTotalContributions] = useState(0);
+// WebGL only runs in the browser
+const ChromeLogo = dynamic(() => import("./components/chrome-logo"), {
+	ssr: false,
+	loading: () => null,
+});
 
-  useEffect(() => {
-    // Fetch real GitHub contributions data
-    const fetchGitHubData = async () => {
-      try {
-        const response = await fetch(`/api/github-contributions?username=${username}`);
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch GitHub data');
-        }
-        
-        const data = await response.json();
-        setContributions(data.weeks);
-        setTotalContributions(data.totalContributions);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error fetching GitHub data:', error);
-        
-        // Fallback to realistic mock data if API fails
-        const generateRealisticData = () => {
-          const weeks = 53;
-          const days = 7;
-          const data: number[][] = [];
-          let total = 0;
-          
-          for (let week = 0; week < weeks; week++) {
-            const weekData: number[] = [];
-            for (let day = 0; day < days; day++) {
-              // More realistic contribution pattern (more activity on weekdays)
-              const isWeekend = day === 0 || day === 6;
-              const baseActivity = isWeekend ? 0.3 : 1;
-              const randomFactor = Math.random();
-              const contributions = Math.floor(randomFactor * baseActivity * 8);
-              weekData.push(contributions);
-              total += contributions;
-            }
-            data.push(weekData);
-          }
-          return { data, total };
-        };
-
-        const { data, total } = generateRealisticData();
-        setContributions(data);
-        setTotalContributions(total);
-        setLoading(false);
-      }
-    };
-
-    fetchGitHubData();
-  }, [username]);
-
-  const getContributionColor = (count: number) => {
-    if (count === 0) return 'bg-zinc-800/40 border-zinc-700/30';
-    if (count <= 2) return 'bg-zinc-700/60 border-zinc-600/40';
-    if (count <= 4) return 'bg-zinc-600/70 border-zinc-500/50';
-    if (count <= 7) return 'bg-zinc-400/80 border-zinc-300/60';
-    return 'bg-zinc-300/90 border-zinc-200/70';
-  };
-
-  if (loading) {
-    return (
-      <div className="space-y-4">
-        <div className="flex justify-between items-center text-sm text-zinc-500">
-          <span>Loading contributions...</span>
-          <span>{username}</span>
-        </div>
-        <div className="flex gap-1 overflow-x-auto pb-2">
-          {Array.from({ length: 53 }, (_, i) => (
-            <div key={i} className="flex flex-col gap-1">
-              {Array.from({ length: 7 }, (_, j) => (
-                <div key={j} className="w-3 h-3 bg-zinc-800/40 rounded-sm animate-pulse" />
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-4">
-      <div className="flex justify-between items-center text-sm">
-        <span className="text-zinc-400">
-          {totalContributions} contributions in the last year
-        </span>
-        <span className="text-zinc-500">
-          {username}
-        </span>
-      </div>
-      
-      <div className="flex gap-1 overflow-x-auto pb-2">
-        {contributions.map((week: number[], weekIndex: number) => (
-          <div key={weekIndex} className="flex flex-col gap-1 flex-shrink-0">
-            {week.map((count: number, dayIndex: number) => (
-              <div
-                key={dayIndex}
-                className={`w-3 h-3 rounded-sm border transition-all duration-200 hover:scale-110 cursor-pointer ${getContributionColor(count)}`}
-                title={`${count} contribution${count !== 1 ? 's' : ''}`}
-              />
-            ))}
-          </div>
-        ))}
-      </div>
-      
-      {/* Legend */}
-      <div className="flex items-center justify-between text-xs text-zinc-500">
-        <span>Less</span>
-        <div className="flex gap-1 items-center">
-          <div className="w-3 h-3 bg-zinc-800/40 border border-zinc-700/30 rounded-sm" />
-          <div className="w-3 h-3 bg-zinc-700/60 border border-zinc-600/40 rounded-sm" />
-          <div className="w-3 h-3 bg-zinc-600/70 border border-zinc-500/50 rounded-sm" />
-          <div className="w-3 h-3 bg-zinc-400/80 border border-zinc-300/60 rounded-sm" />
-          <div className="w-3 h-3 bg-zinc-300/90 border border-zinc-200/70 rounded-sm" />
-        </div>
-        <span>More</span>
-      </div>
-    </div>
-  );
-};
-
-const navigation = [
-  { name: "Contact", href: "/contact" },
-  { name: "About", href: "/about" },
+const services: { icon: PixelIconName; title: string; body: string }[] = [
+	{ icon: "eye", title: "interfaces", body: "Fast, polished front-ends in React, Next.js and Tailwind, with motion where it earns its place." },
+	{ icon: "cloud", title: "backends", body: "APIs, data and infra: Spring Boot, Node, PostgreSQL, Prisma, Redis, Docker, AWS." },
+	{ icon: "spark", title: "ai features", body: "AI-powered features woven into real products, not bolted on." },
+	{ icon: "note", title: "after hours", body: "Tech house on repeat, and slowly learning to mix it myself. Total beginner, having fun." },
 ];
 
-const experiences = [
-  {
-    company: "20s Developers",
-    role: "Founding Engineer",
-    period: "May 2025 - Present",
-    location: "Remote",
-    logo: "/logos/20s.png",
-    description: "Joined 20s Developers as a Founding Engineer, leading product development and helping lay the groundwork for the company's engineering culture. I manage the web team, work closely with clients to understand and deliver tailored solutions, and contribute to key technical decisions and product planning to ensure scalable, high- quality outcomes."
-  },
-  {
-    company: "Alegria - The Festival of Joy",
-    role: "Web Developer", 
-    period: "Nov 2024 - March 2025",
-    location: "Hybrid",
-    logo: "/logos/alegria.png",
-    description: "Led the development of the Alegria 2025 website, a central platform for managing our college's flagship festival. It enabled users to explore events, register for competitions, and book concert tickets in real time. Integrated payment gateways, interactive games, and a dynamic artist lineup to deliver a rich user experience. Added real-time winner tracking and college-wise analytics to streamline event operations. The platform supported high traffic with smooth performance and responsive design across all devices."
-  }
-];
-
-const communities = [
-  {
-    name: "Member, Superteam India",
-    logo: "/logos/superteam-logo.png"
-  },
-  {
-    name: "Designer, PDF Mumbai (#1 Global)",
-    logo: "/logos/pdf-mumbai-logo.png"
-  }
-];
+function LazyVideo({ src }: { src: string }) {
+	const ref = useRef<HTMLVideoElement>(null);
+	useEffect(() => {
+		const v = ref.current;
+		if (!v) return;
+		const io = new IntersectionObserver(
+			([e]) => {
+				if (e.isIntersecting) v.play().catch(() => {});
+				else v.pause();
+			},
+			{ threshold: 0.25 },
+		);
+		io.observe(v);
+		return () => io.disconnect();
+	}, []);
+	return (
+		<video
+			ref={ref}
+			src={src}
+			muted
+			loop
+			playsInline
+			preload="metadata"
+			className="h-full w-full object-cover"
+		/>
+	);
+}
 
 export default function Home() {
-  const router = useRouter();
-  const [scrollY, setScrollY] = useState(0);
-  const [expandedExp, setExpandedExp] = useState<number | null>(null);
+	const [revealed, setRevealed] = useState(false);
+	const tapTimer = useRef<ReturnType<typeof setTimeout>>();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
+	// Touch: a tap on the EE reveals the logo for a few seconds, then the letters come back.
+	// Tapping anywhere else hides it straight away.
+	const revealByTap = () => {
+		setRevealed(true);
+		clearTimeout(tapTimer.current);
+		tapTimer.current = setTimeout(() => setRevealed(false), 2500);
+	};
+	useEffect(() => {
+		const hide = (e: PointerEvent) => {
+			if (e.pointerType === "mouse") return;
+			if ((e.target as HTMLElement)?.closest?.("[data-ee]")) return;
+			clearTimeout(tapTimer.current);
+			setRevealed(false);
+		};
+		document.addEventListener("pointerdown", hide);
+		return () => {
+			document.removeEventListener("pointerdown", hide);
+			clearTimeout(tapTimer.current);
+		};
+	}, []);
+	const [logo, setLogo] = useState<LogoInfo | null>(null);
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+	return (
+		<main className="relative overflow-x-clip">
+			<SiteHeader />
 
-  // Calculate transformation values based on scroll
-  const heroOpacity = Math.max(0, 1 - scrollY / 600);
-  const heroScale = Math.max(0.8, 1 - scrollY / 1200);
-  const heroTranslateY = scrollY * 0.2;
+			{/* ───────────── HERO ───────────── */}
+			<section className="relative flex min-h-[100svh] flex-col items-center justify-center px-5 md:px-8 pt-24 pb-28">
+				<PixelCloud className="float absolute left-[6%] top-[22%] w-24 md:w-40" />
+				<PixelCloud className="float-slow absolute right-[8%] top-[16%] w-20 md:w-32" />
+				<PixelCloud className="float absolute left-[18%] bottom-[18%] w-16 md:w-24 hidden md:block" />
+				<PixelFlower className="spin-steps absolute right-[6%] bottom-[22%] w-20 md:w-32" />
 
-  return (
-    <div className="min-h-screen bg-gradient-to-tl from-black via-zinc-600/20 to-black relative">
-      {/* Global particles background */}
-      <div className="fixed inset-0 -z-20">
-        <Particles
-          className="absolute inset-0"
-          quantity={1000}
-        />
-      </div>
-      
-      {/* Hero Section with scroll-based transitions */}
-      <div 
-        className="flex flex-col items-center justify-center min-h-screen overflow-hidden relative"
-        style={{ 
-          opacity: heroOpacity,
-          transform: `scale(${heroScale}) translateY(${heroTranslateY}px)`,
-          transition: 'all 0.1s ease-out'
-        }}
-      >
-        <nav className="my-16 animate-fade-in">
-          <ul className="flex items-center justify-center gap-10">
-            {navigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm duration-500 text-zinc-500 hover:text-zinc-300"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </ul>
-        </nav>
-        <div className="hidden w-screen h-px md:block animate-fade-left bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0" />
-                <h1 className="text-7xl sm:text-8xl md:text-9xl lg:text-10xl xl:text-[12rem] duration-1000 bg-white cursor-default text-edge-outline animate-title font-display whitespace-nowrap bg-clip-text text-transparent bg-gradient-to-r from-zinc-200/60 to-zinc-200">
-          Neelx
-        </h1>
-        <div className="hidden w-screen h-px md:block animate-fade-right bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0" />
-                <div className="my-16 text-center animate-fade-in">
-          <h2 className="text-lg sm:text-xl md:text-2xl text-zinc-300 tracking-tight">
-            Fullstack developer
-          </h2>
-        </div>
-        
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-zinc-400/50 rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-zinc-300 rounded-full mt-2 animate-pulse"></div>
-          </div>
-          <p className="text-xs text-zinc-400/70 mt-2 text-center">Scroll down</p>
-        </div>
-      </div>
+				<h1
+					aria-label="Neelx"
+					className="relative z-10 mt-[20vh] md:mt-[18vh] flex select-none items-center font-pixel font-normal uppercase leading-none tracking-[-0.02em] text-[31vw] md:text-[22vw]"
+				>
+					<span aria-hidden="true" className="relative z-10">N</span>
+					<span
+						aria-hidden="true"
+						data-ee
+						className="relative mx-[0.02em] inline-flex cursor-pointer"
+						// mouse: reveal while hovering · touch/pen: tap to reveal briefly
+						onPointerEnter={(e) => e.pointerType === "mouse" && setRevealed(true)}
+						onPointerLeave={(e) => e.pointerType === "mouse" && setRevealed(false)}
+						onPointerUp={(e) => e.pointerType !== "mouse" && revealByTap()}
+					>
+						{/* bigger than the EE and lifted up, so it rises out of the letters */}
+						<ChromeLogo
+							active={revealed}
+							onPick={setLogo}
+							className="pointer-events-none absolute -inset-x-[45%] -top-[95%] -bottom-[4%] md:-inset-x-[32%] md:-top-[62%] md:-bottom-[2%] z-0"
+						/>
+						<span
+							className={`pointer-events-none relative z-10 px-[0.04em] transition-opacity duration-300 ${
+								revealed ? "opacity-15" : "opacity-100"
+							}`}
+						>
+							EE
+						</span>
+					</span>
+					<span aria-hidden="true" className="relative z-10">LX</span>
+				</h1>
 
-      {/* Content Section with smooth transitions */}
-      <div 
-        className="relative z-10 min-h-screen"
-        style={{ 
-          transform: `translateY(${Math.max(0, 30 - scrollY / 8)}px)`,
-          opacity: Math.min(1, scrollY / 400),
-          transition: 'all 0.2s ease-out'
-        }}
-      >
-        {/* Same particles as hero section for consistency */}
-        
-        <div className="container mx-auto px-4 sm:px-6 py-4 max-w-4xl">
-          {/* Profile Introduction Section */}
-          <div 
-            className="mb-8 animate-fade-in-slow"
-            style={{
-              transform: `translateY(${Math.max(0, 20 - scrollY / 15)}px)`,
-              opacity: Math.min(1, (scrollY - 100) / 300),
-              transition: 'all 0.4s ease-out'
-            }}
-          >
-            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-16">
-              {/* Profile Image and Basic Info */}
-              <div className="flex-shrink-0 text-center lg:text-left">
-                <div className="w-40 h-40 sm:w-48 sm:h-48 mx-auto lg:mx-0 mb-6 rounded-2xl overflow-hidden border-4 border-zinc-400/30 shadow-2xl shadow-zinc-400/20 hover:border-zinc-300/50 transition-all duration-500">
-                  <img 
-                    src="/images/neelx.png" 
-                    alt="Profile" 
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                
-                <div className="font-display text-zinc-100 text-3xl sm:text-4xl lg:text-3xl mb-2">
-                  Neelx
-                </div>
-                
-                <div className="flex justify-center lg:justify-start gap-3 mb-6">
-                  {["twt", "gh", "design", "li", "mail"].map((social) => (
-                    <Link
-                      key={social}
-                      href="/"
-                      className="px-3 py-1 text-xs bg-zinc-800/50 text-zinc-400 rounded-full border border-zinc-700/50 hover:border-zinc-500/50 hover:text-zinc-100 transition-all duration-300 font-mono"
-                    >
-                      {social}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+				<p className="relative z-10 mt-2 font-sans text-xl md:text-3xl font-medium uppercase tracking-tight">
+					Fullstack developer
+				</p>
+				<Link href="/contact" className="btn-pixel relative z-10 mt-6">
+					let&apos;s talk!
+				</Link>
 
-              {/* Main Content */}
-              <div className="flex-1 space-y-8">
-                <div>
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-100 mb-4 sm:mb-6 font-display">
-                    Hi! Welcome to my space
-                  </h1>
-                  <p className="text-lg sm:text-xl text-zinc-300 leading-relaxed mb-4 sm:mb-6">
-                    I turn <span className="text-zinc-100 font-medium">caffeine</span> into commits, mockups into code, and deadlines into creative excuses.
-                  </p>
-                  <p className="text-zinc-400 leading-relaxed">
-                    As a <span className="text-zinc-100 font-medium"> Founding Engineer at 20s Developers</span>, I help lay the technical groundwork for our products —  building full-stack applications that drive our vision forward. Outside of work, I pursue my passion for music as a DJ, finding balance between creating with code and creating with sound.
-                  </p>
-                </div>
+				<div className="absolute inset-x-0 bottom-6 flex items-end justify-between gap-6 px-5 md:px-8">
+					<p className="body-caps max-w-[16rem]">
+						Software engineer @ Eklogi.
+						<br />
+						Code, coffee, tech house.
+					</p>
+					<p className="label text-right max-w-[15rem]">
+						logo of the day
+						<br />
+						<span className="text-pink">
+							{logo ? `${String(logo.index + 1).padStart(2, "0")}/${String(logo.total).padStart(2, "0")} · ${logo.name}` : "loading…"}
+						</span>
+						<br />
+						<span className="hidden md:inline">hover</span>
+						<span className="md:hidden">tap</span> the ee ↻
+						<br />
+						<a href="#shoutout" className="link-underline">
+							inspired by {shoutout.name.toLowerCase()} ✿
+						</a>
+					</p>
+				</div>
+			</section>
 
-                {/* Quick Stats */}
-              </div>
-            </div>
-          </div>
+			{/* ───────────── INTRO + NUMBERS ───────────── */}
+			<section className="relative px-5 md:px-8 py-20 md:py-28">
+				<PixelFlower className="absolute left-[4%] md:left-[10%] top-6 w-20 md:w-28 opacity-90" />
+				<Reveal className="relative mx-auto max-w-4xl">
+					<p className="body-caps text-[15px] md:text-[17px] text-justify">
+						I turn caffeine into commits, mockups into code, and deadlines into creative excuses. Right now I&apos;m a
+						software engineer at Eklogi Consulting. Before that I was the founding engineer at 20s Developers,
+						laying the technical groundwork for products and the team behind them. I build full-stack web apps
+						with Next.js, TypeScript and AI, and I care about interfaces that feel fast and the systems underneath
+						that keep them that way.
+					</p>
+				</Reveal>
+				<div className="mx-auto mt-16 grid max-w-5xl grid-cols-3 gap-4">
+					{[
+						["04", "featured builds"],
+						["03", "teams shipped with"],
+						["02", "communities"],
+					].map(([n, l], i) => (
+						<Reveal key={l} delay={i * 100}>
+							<div className="font-pixel text-5xl md:text-7xl leading-none">{n}</div>
+							<div className="body-caps mt-2 normal-case first-letter:uppercase text-xs md:text-sm">{l}</div>
+						</Reveal>
+					))}
+				</div>
+			</section>
 
-          {/* GitHub Activity Section */}
-          <div 
-            className="mb-8 animate-slide-up"
-            style={{
-              transform: `translateY(${Math.max(0, 15 - scrollY / 20)}px)`,
-              opacity: Math.min(1, (scrollY - 200) / 300),
-              transition: 'all 0.5s ease-out'
-            }}
-          >
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-4 sm:mb-6 font-display">
-              <span className="text-zinc-500 font-mono text-base sm:text-lg">~/</span>github-activity
-            </h2>
-            <div className="p-4">
-              <GitHubChart username="Neelx" />
-            </div>
-          </div>
+			{/* ───────────── WORK (pink band) ───────────── */}
+			<section id="work" className="relative">
+				<PixelEdge seed={11} />
+				<div className="bg-pink px-4 md:px-8 pb-16 md:pb-24 pt-6">
+					<h2 className="text-center font-pixel text-2xl md:text-3xl mb-8">selected work</h2>
+					<div className="grid-paper border-2 border-ink px-4 md:px-10 py-10 md:py-14">
+						<div className="flex items-center justify-between label mb-10">
+							<span>neelx.live</span>
+							<span className="hidden md:inline">builds</span>
+							<span className="hidden md:inline">2024 — 2026</span>
+							<span>{String(featuredWorks.length).padStart(2, "0")} projects</span>
+						</div>
+						<div className="grid md:grid-cols-2 gap-x-8 gap-y-12">
+							{featuredWorks.map((w, i) => {
+								const href = w.websiteUrl || w.githubUrl;
+								const Card = href ? "a" : "div";
+								return (
+									<Reveal key={w.name} delay={(i % 2) * 100}>
+										<Card
+											{...(href ? { href, target: "_blank", rel: "noopener noreferrer" } : {})}
+											className="group block"
+										>
+											<div className="relative aspect-[16/10] overflow-hidden border-2 border-ink bg-white shadow-[6px_6px_0_#111] transition-all duration-150 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-[10px_10px_0_#111]">
+												<LazyVideo src={w.videoUrl} />
+												<span className="absolute left-0 top-0 bg-ink text-paper label px-2 py-1">
+													{String(i + 1).padStart(2, "0")}
+												</span>
+												{href ? (
+													<span className="absolute right-2 top-2 bg-pink label px-2 py-1 opacity-0 transition-opacity group-hover:opacity-100">
+														visit ↗
+													</span>
+												) : null}
+											</div>
+											<h3 className="mt-5 font-pixel text-3xl md:text-4xl leading-none">{w.name}</h3>
+											<p className="body-caps mt-3 max-w-md">{w.description.split(". ")[0]}.</p>
+											<div className="mt-3 flex flex-wrap gap-2">
+												{w.tags.map((t) => (
+													<span key={t} className="label bg-ink text-paper px-2 py-1">
+														{t}
+													</span>
+												))}
+											</div>
+										</Card>
+									</Reveal>
+								);
+							})}
+						</div>
+					</div>
+				</div>
+				<PixelEdge flip seed={23} />
+			</section>
 
-          {/* Experience Section */}
-          <div 
-            className="mb-8 animate-fade-in-slow"
-            style={{
-              transform: `translateY(${Math.max(0, 10 - scrollY / 25)}px)`,
-              opacity: Math.min(1, (scrollY - 300) / 300),
-              transition: 'all 0.6s ease-out'
-            }}
-          >
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-4 font-display">
-              <span className="text-zinc-500 font-mono text-base sm:text-lg">~/</span>experience
-            </h2>
-            <div className="space-y-3">
-              {experiences.map((exp, index) => (
-                <div key={index} className="group p-3 hover:bg-zinc-900/20 transition-all duration-500 rounded-lg">
-                  <div 
-                    className="flex items-start gap-3 cursor-pointer"
-                    onClick={() => setExpandedExp(expandedExp === index ? null : index)}
-                  >
-                    <div className="w-12 h-12 rounded-xl overflow-hidden bg-zinc-800/50 flex-shrink-0 transition-colors">
-                      <img src={exp.logo} alt={exp.company} className="w-full h-full object-cover" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-zinc-100 font-semibold text-base group-hover:text-white transition-colors">{exp.company}</h3>
-                      <p className="text-zinc-400 mb-1 text-sm">{exp.role}</p>
-                      <div className="flex flex-wrap justify-between text-xs text-zinc-500">
-                        <span>{exp.period}</span>
-                        <span>{exp.location}</span>
-                      </div>
-                    </div>
-                    <div className="flex-shrink-0 ml-2">
-                      <ChevronDown 
-                        className={`w-5 h-5 text-zinc-400 transition-transform duration-300 ${
-                          expandedExp === index ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </div>
-                  </div>
-                  
-                  {/* Dropdown Content */}
-                  <div 
-                    className={`overflow-hidden transition-all duration-300 ${
-                      expandedExp === index ? 'max-h-96 opacity-100 mt-3' : 'max-h-0 opacity-0'
-                    }`}
-                  >
-                    <div className="pl-15 pr-4">
-                      <p className="text-zinc-300 text-sm leading-relaxed">
-                        {exp.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+			{/* ───────────── WHAT I DO ───────────── */}
+			<section className="relative px-5 md:px-8 py-24 md:py-32">
+				<PixelFlower className="absolute right-[3%] top-10 w-24 md:w-40" />
+				<h2 className="font-pixel font-normal uppercase leading-none text-[15vw] md:text-[10vw]">what i do?</h2>
+				<div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 items-start">
+					{services.map((s, i) => (
+						<Reveal key={s.title} delay={i * 90} className={i % 2 ? "md:mt-16" : ""}>
+							<div className="bg-pink pixel-corners p-4 md:p-5 aspect-[4/5] flex flex-col justify-between">
+								<span className="label">{s.title}</span>
+								<PixelIcon name={s.icon} className="w-2/3 self-center text-ink" />
+							</div>
+							<p className="body-caps normal-case text-[13px] mt-3">{s.body}</p>
+						</Reveal>
+					))}
+				</div>
+			</section>
 
-          {/* Featured Works Section */}
-          <div 
-            className="mb-12 animate-slide-up"
-            style={{
-              transform: `translateY(${Math.max(0, 5 - scrollY / 35)}px)`,
-              opacity: Math.min(1, (scrollY - 500) / 300),
-              transition: 'all 0.8s ease-out'
-            }}
-          >
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-4 sm:mb-6 font-display">
-              <span className="text-zinc-500 font-mono text-base sm:text-lg">~/</span>featured-works
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {works.map((work, index) => (
-                (() => {
-                  const hasWebsite = Boolean(work.websiteUrl);
-                  const hasHref = Boolean(work.href);
-                  const hasGithub = Boolean(work.githubUrl);
-                  const isClickable = hasWebsite || hasHref;
+			{/* ───────────── STACK MARQUEE ───────────── */}
+			<div className="overflow-hidden border-y-2 border-ink bg-ink py-3 text-paper" aria-label="Tech stack">
+				<div className="marquee flex w-max gap-8 whitespace-nowrap font-pixel text-2xl md:text-4xl">
+					{[...stack, ...stack].map((s, i) => (
+						<span key={i} className="flex items-center gap-8">
+							{s}
+							<span className="text-pink">✿</span>
+						</span>
+					))}
+				</div>
+			</div>
 
-                  const openCard = () => {
-                    if (hasWebsite && work.websiteUrl) {
-                      window.open(work.websiteUrl, "_blank", "noopener,noreferrer");
-                      return;
-                    }
-                    if (hasHref && work.href) {
-                      router.push(work.href);
-                    }
-                  };
+			{/* ───────────── EXPERIENCE ───────────── */}
+			<section id="experience" className="px-5 md:px-8 py-24 md:py-32">
+				<h2 className="font-pixel font-normal uppercase leading-none text-[13vw] md:text-[8vw] mb-12">experience</h2>
+				<ol className="border-t-2 border-ink">
+					{experiences.map((e, i) => (
+						<Reveal as="li" key={e.company} delay={i * 80}>
+							<details
+								className="group border-b-2 border-ink py-6 [&_summary::-webkit-details-marker]:hidden"
+								open={i === 0}
+							>
+								<summary className="grid cursor-pointer list-none grid-cols-12 items-baseline gap-3">
+									<span className="col-span-2 md:col-span-1 label">{String(i + 1).padStart(2, "0")}</span>
+									<span className="col-span-10 md:col-span-5 font-pixel text-2xl md:text-4xl leading-none">
+										{e.company}
+									</span>
+									<span className="col-span-6 col-start-3 md:col-start-auto md:col-span-3 body-caps">{e.role}</span>
+									<span className="col-span-4 md:col-span-2 label">{e.period}</span>
+									<span className="hidden md:block md:col-span-1 text-right font-pixel text-3xl leading-none transition-transform group-open:rotate-45">
+										+
+									</span>
+								</summary>
+								<div className="mt-5 grid grid-cols-12 gap-3">
+									<p className="col-span-12 md:col-span-6 md:col-start-2 body-caps normal-case text-[14px] md:text-[15px]">
+										{e.description}
+									</p>
+									<span className="col-span-12 md:col-span-3 label text-pink">{e.location}</span>
+								</div>
+							</details>
+						</Reveal>
+					))}
+				</ol>
 
-                  return (
-                <div
-                  key={index}
-                  className={`group rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-zinc-500/20 hover:-translate-y-2 transition-all duration-500 ${
-                    isClickable ? "cursor-pointer" : "cursor-default"
-                  }`}
-                  role={isClickable ? "link" : undefined}
-                  tabIndex={isClickable ? 0 : -1}
-                  onClick={isClickable ? openCard : undefined}
-                  onKeyDown={
-                    isClickable
-                      ? (e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            openCard();
-                          }
-                        }
-                      : undefined
-                  }
-                >
-                  {/* Video Preview Section */}
-                  <div className="relative aspect-[16/9] bg-gradient-to-br from-zinc-800/50 to-zinc-900/80 overflow-hidden">
-                    {/* Actual Video Element - Autoplays */}
-                    <video
-                      src={work.videoUrl}
-                      className="w-full h-full object-cover"
-                      muted
-                      loop
-                      playsInline
-                      autoPlay
-                    />
-                    
-                    {/* Modern Tags */}
-                    <div className="absolute top-3 left-3 z-20">
-                      <div className="flex flex-wrap gap-1">
-                        {work.tags.slice(0, 2).map((tag, tagIndex) => (
-                          <span 
-                            key={tagIndex}
-                            className="px-2 py-1 text-xs bg-white/90 text-zinc-800 rounded-full font-medium shadow-lg backdrop-blur-sm"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Content Section with clean background */}
-                  <div className="relative">
-                    <div className="relative z-10 p-4">
-                      {/* Project Title */}
-                      <h3 className="text-lg font-bold text-zinc-100 mb-2 group-hover:text-white transition-colors font-display">
-                        {work.name}
-                      </h3>
-                      
-                      {/* Description */}
-                      <p className="text-zinc-400 text-sm mb-3 group-hover:text-zinc-300 transition-colors line-clamp-1">
-                        {work.description.split('.')[0]}.
-                      </p>
-                      
-                      {/* Action Buttons */}
-                      <div className="flex items-center gap-2">
-                        {hasGithub && work.githubUrl ? (
-                          <a
-                            href={work.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1 px-3 py-1.5 bg-zinc-800/70 border border-zinc-600/50 rounded-lg text-zinc-300 hover:text-white hover:border-zinc-500/70 hover:bg-zinc-700/70 transition-all duration-300 text-xs font-medium backdrop-blur-sm"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <Github className="w-3 h-3" />
-                            Code
-                          </a>
-                        ) : null}
+				<div className="mt-16 grid md:grid-cols-12 gap-10">
+					<div className="md:col-span-4">
+						<div className="label mb-4">communities</div>
+						<ul className="space-y-3 body-caps normal-case text-[15px]">
+							{communities.map((c) => (
+								<li key={c} className="flex items-center gap-3">
+									<span className="inline-block h-2 w-2 bg-pink" />
+									{c}
+								</li>
+							))}
+						</ul>
+					</div>
+					<div className="md:col-span-8">
+						<div className="label mb-4">github activity</div>
+						<GitHubActivity username={site.github} />
+					</div>
+				</div>
+			</section>
 
-                        {hasWebsite && work.websiteUrl ? (
-                          <a
-                            href={work.websiteUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1 px-3 py-1.5 bg-white/90 border border-white/20 rounded-lg text-zinc-900 hover:bg-white hover:shadow-lg transition-all duration-300 text-xs font-semibold"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <ExternalLink className="w-3 h-3" />
-                            Live
-                          </a>
-                        ) : null}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                  );
-                })()
-              ))}
-            </div>
-          </div>
+			{/* ───────────── CONTACT ───────────── */}
+			{/* ───────────── SHOUT-OUT ───────────── */}
+			<section id="shoutout" className="px-5 md:px-8 pb-24 md:pb-32">
+				<Reveal className="relative mx-auto max-w-4xl border-2 border-ink bg-paper p-6 md:p-10 shadow-[8px_8px_0_#ef4f9f]">
+					<PixelFlower className="spin-steps absolute -right-6 -top-8 w-16 md:w-24" />
+					<div className="label mb-4 text-pink">shout-out ✿ now playing</div>
+					<div className="grid md:grid-cols-[auto_1fr] gap-6 md:gap-10 items-start">
+						<PixelIcon name="note" className="w-16 md:w-24 text-ink" />
+						<div>
+							<h2 className="font-pixel text-4xl md:text-6xl leading-none">{shoutout.name}</h2>
+							<p className="body-caps normal-case text-[15px] md:text-[17px] mt-4 max-w-2xl">
+								The chrome logos spinning behind my name are a love letter to {shoutout.name}. His FLOW
+								visuals sparked the idea, and his tech house sets are on repeat while I build, and they got me started learning to mix. These
+								shapes are my own take, made in tribute. If you haven&apos;t heard him yet, go fix that.
+							</p>
+							<a
+								href={shoutout.href}
+								target="_blank"
+								rel="noreferrer"
+								className="btn-pixel mt-6"
+							>
+								follow on spotify ↗
+							</a>
+						</div>
+					</div>
+					{/* Spotify preview player (loads only when scrolled near) */}
+					<div className="mt-8 border-2 border-ink bg-ink p-1 shadow-[4px_4px_0_#111]">
+						<iframe
+							title={`${shoutout.name} on Spotify`}
+							src={`https://open.spotify.com/embed/${shoutout.spotifyEmbed}?utm_source=generator&theme=0`}
+							width="100%"
+							height="352"
+							loading="lazy"
+							allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+							className="block w-full"
+						/>
+					</div>
+				</Reveal>
+			</section>
 
-          {/* Footer */}
-          <div 
-            className="text-center pt-8 pb-4 border-t border-zinc-800/50 animate-fade-in-slow"
-            style={{
-              opacity: Math.min(1, (scrollY - 600) / 300)
-            }}
-          >
-            <p className="text-zinc-500 text-sm font-mono">
-              © 2025, neelx ✦ indraneel patil
-            </p>
-            <p className="text-zinc-600 text-xs mt-2">
-              Built with Next.js, TypeScript & Tailwind CSS
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+			<footer id="contact" className="relative">
+				<PixelEdge seed={41} />
+				<div className="bg-pink px-5 md:px-8 pt-10 pb-8">
+					<PixelFlower className="float absolute right-[8%] top-24 w-24 md:w-36 text-ink" />
+					<p className="label mb-3">have a project, a role, or a gig in mind?</p>
+					<a
+						href={`mailto:${site.email}`}
+						className="block font-pixel font-normal uppercase leading-[0.9] text-[15vw] md:text-[11vw] hover:text-paper transition-colors"
+					>
+						say hello!
+					</a>
+					<p className="body-caps mt-4 break-all">{site.email}</p>
+					<div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4">
+						{socials.map((s) => (
+							<a
+								key={s.label}
+								href={s.href}
+								target="_blank"
+								rel="noreferrer"
+								className="border-2 border-ink bg-paper px-4 py-3 font-pixel text-xl shadow-[4px_4px_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#111]"
+							>
+								{s.label.toLowerCase()} ↗
+							</a>
+						))}
+					</div>
+					<div className="mt-16 flex flex-col md:flex-row justify-between gap-2 label">
+						<span>© {new Date().getFullYear()} neelx ✿ indraneel patil</span>
+						<Link href="/about" className="link-underline w-fit">
+							more about me →
+						</Link>
+						<span>built with next.js, three.js &amp; tailwind · logos inspired by {shoutout.name.toLowerCase()}</span>
+					</div>
+				</div>
+			</footer>
+		</main>
+	);
 }

@@ -1,71 +1,42 @@
-"use client";
-import { Github, Mail, Twitter, Linkedin, FileText } from "lucide-react";
-import Link from "next/link";
-import { Navigation } from "../components/nav";
-import { Card } from "../components/card";
-import Particles from "../components/particles";
+import { SiteHeader } from "../components/site-header";
+import { PixelCloud, PixelEdge, PixelFlower } from "../components/pixel";
+import { site, socials } from "../data/site";
 
-const socials = [
-	{
-		icon: <FileText size={20} />,
-		href: "https://drive.google.com/file/d/16kf1hdFhzVKZEk7e6pBShaXwNfDw7QN-/view?usp=sharing",
-		label: "Resume",
-		handle: "Indraneel Patil",
-	},
-	{
-		icon: <Mail size={20} />,
-		href: "mailto:indraneelpatil78@gmail.com",
-		label: "Email",
-		handle: "Indraneel Patil",
-	},
-	{
-		icon: <Github size={20} />,
-		href: "https://github.com/Neelx",
-		label: "Github",
-		handle: "Neelx",
-	},
-	{
-		icon: <Linkedin size={20} />,
-		href: "https://www.linkedin.com/in/indraneel-patil-71a9a526a/",
-		label: "LinkedIn",
-		handle: "Indraneel Patil",
-	},
-];
+export const metadata = { title: "Contact" };
 
-export default function Example() {
+export default function ContactPage() {
 	return (
-		<div className=" bg-gradient-to-tl from-zinc-900/0 via-zinc-900 to-zinc-900/0">
-			<Particles className="absolute inset-0 -z-10" quantity={1000} />
-			<Navigation />
-			<div className="container flex items-center justify-center min-h-screen px-4 mx-auto">
-				<div className="grid w-full grid-cols-1 gap-8 mx-auto mt-32 sm:mt-0 sm:grid-cols-4 lg:gap-16">
-					{socials.map((s) => (
-						<Card>
-							<Link
-								href={s.href}
-								target="_blank"
-								className="p-4 relative flex flex-col items-center gap-4 duration-700 group md:gap-8 md:py-24  lg:pb-48  md:p-16"
-							>
-								<span
-									className="absolute w-px h-2/3 bg-gradient-to-b from-zinc-500 via-zinc-500/50 to-transparent"
-									aria-hidden="true"
-								/>
-								<span className="relative z-10 flex items-center justify-center w-12 h-12 text-sm duration-1000 border rounded-full text-zinc-200 group-hover:text-white group-hover:bg-zinc-900 border-zinc-500 bg-zinc-900 group-hover:border-zinc-200 drop-shadow-orange">
-									{s.icon}
-								</span>{" "}
-								<div className="z-10 flex flex-col items-center">
-									<span className="lg:text-xl font-medium duration-150 xl:text-3xl text-zinc-200 group-hover:text-white font-display">
-										{s.handle}
-									</span>
-									<span className="mt-4 text-sm text-center duration-1000 text-zinc-400 group-hover:text-zinc-200">
-										{s.label}
-									</span>
-								</div>
-							</Link>
-						</Card>
-					))}
-				</div>
-			</div>
-		</div>
+		<main className="relative flex min-h-screen flex-col overflow-x-clip">
+			<SiteHeader />
+			<section className="relative flex-1 px-5 md:px-8 pt-32 pb-16">
+				<PixelCloud className="float absolute left-[55%] top-28 w-24 md:w-40" />
+				<PixelFlower className="spin-steps absolute right-[6%] top-[45%] w-20 md:w-32" />
+				<p className="label mb-3">have a project, a role, or a gig in mind?</p>
+				<a
+					href={`mailto:${site.email}`}
+					className="block font-pixel font-normal uppercase leading-[0.9] text-[17vw] md:text-[12vw] hover:text-pink transition-colors"
+				>
+					say hello!
+				</a>
+				<p className="body-caps mt-5 break-all">{site.email}</p>
+			</section>
+
+			<PixelEdge seed={19} />
+			<ul className="bg-pink px-5 md:px-8 pb-12 pt-4 grid grid-cols-1 md:grid-cols-4 gap-4">
+				{socials.map((s, i) => (
+					<li key={s.label}>
+						<a
+							href={s.href}
+							target="_blank"
+							rel="noreferrer"
+							className="flex h-32 md:h-44 flex-col justify-between border-2 border-ink bg-paper p-5 shadow-[6px_6px_0_#111] transition-all hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[10px_10px_0_#111]"
+						>
+							<span className="label">{String(i + 1).padStart(2, "0")}</span>
+							<span className="font-pixel text-3xl md:text-4xl">{s.label.toLowerCase()} ↗</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</main>
 	);
 }
