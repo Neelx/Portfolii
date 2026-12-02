@@ -1,12 +1,12 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { SiteHeader } from "./components/site-header";
 import { Reveal } from "./components/reveal";
 import { GitHubActivity } from "./components/github-activity";
 import { PixelCloud, PixelEdge, PixelFlower, PixelIcon, type PixelIconName } from "./components/pixel";
-import type { LogoInfo } from "./components/chrome-logo";
+import { LogoParamWatcher, useLogo } from "./components/use-logo";
 import { featuredWorks } from "./data/featured-works";
 import { experiences, shoutout, site, socials, stack } from "./data/site";
 
@@ -100,10 +100,15 @@ export default function Home() {
 			clearTimeout(tapTimer.current);
 		};
 	}, []);
-	const [logo, setLogo] = useState<LogoInfo | null>(null);
+	// which logo is showing: one value shared by the 3D logo and its label
+	const [logoParam, setLogoParam] = useState<string | null>(null);
+	const logo = useLogo(logoParam);
 
 	return (
 		<main className="relative overflow-x-clip">
+			<Suspense fallback={null}>
+				<LogoParamWatcher onChange={setLogoParam} />
+			</Suspense>
 			<SiteHeader />
 
 			{/* ───────────── HERO ───────────── */}
@@ -130,7 +135,7 @@ export default function Home() {
 						{/* bigger than the EE and lifted up, so it rises out of the letters */}
 						<ChromeLogo
 							active={revealed}
-							onPick={setLogo}
+							index={logo?.index ?? null}
 							className="pointer-events-none absolute -inset-x-[45%] -top-[95%] -bottom-[4%] md:-inset-x-[32%] md:-top-[62%] md:-bottom-[2%] z-0"
 						/>
 						<span

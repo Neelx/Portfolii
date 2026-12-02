@@ -3,7 +3,8 @@
 /**
  * Rotating chrome logo for the hero — a different one every day.
  *
- * - Six procedural shapes live in ./logo-shapes.ts; one is chosen per IST day.
+ * - Six procedural shapes live in ./logo-shapes.ts. Which one shows is decided
+ *   by useLogo (./use-logo.tsx), shared with the hero label so they always match.
  *   Preview any of them with ?logo=1 … ?logo=6 (or 7 for your .glb).
  * - Drop a Blender export at /public/models/logo.glb and it joins the daily
  *   rotation automatically (chrome material, auto-centred, scaled to fit).
@@ -21,9 +22,9 @@ import {
 } from "@react-three/drei";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { LOGO_SHAPES, pickLogoIndex } from "./logo-shapes";
+import { LOGO_SHAPES } from "./logo-shapes";
+import { LOGO_MODEL_URL } from "./logo-meta";
 
-export const LOGO_MODEL_URL = "/models/logo.glb";
 
 function useChromeMaterial() {
 	return useMemo(
@@ -102,19 +103,16 @@ function StudioLights() {
 	);
 }
 
-export type LogoInfo = { index: number; total: number; name: string };
-
+/** Renders the logo at `index` (chosen by useLogo in the page, shared with the label). */
 export default function ChromeLogo({
 	className,
 	active = false,
-	onPick,
+	index,
 }: {
 	className?: string;
 	active?: boolean;
-	onPick?: (info: LogoInfo) => void;
+	index: number | null;
 }) {
-	const [hasModel, setHasModel] = useState<boolean | null>(null);
-	const [index, setIndex] = useState<number | null>(null);
 	const wrap = useRef<HTMLDivElement>(null);
 	const [visible, setVisible] = useState(true);
 	// touch devices: a little less sharpness, a lot smoother
@@ -136,25 +134,6 @@ export default function ChromeLogo({
 		return () => {
 			io.disconnect();
 			document.removeEventListener("visibilitychange", update);
-		};
-	}, []);
-
-	useEffect(() => {
-		if (hasModel === null) return;
-		const total = LOGO_SHAPES.length + (hasModel ? 1 : 0);
-		const i = pickLogoIndex(total);
-		setIndex(i);
-		onPick?.({ index: i, total, name: i < LOGO_SHAPES.length ? LOGO_SHAPES[i].name : "Signature" });
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [hasModel]);
-
-	useEffect(() => {
-		let alive = true;
-		fetch(LOGO_MODEL_URL, { method: "HEAD" })
-			.then((r) => alive && setHasModel(r.ok && !(r.headers.get("content-type") || "").includes("text/html")))
-			.catch(() => alive && setHasModel(false));
-		return () => {
-			alive = false;
 		};
 	}, []);
 
