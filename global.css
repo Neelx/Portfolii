@@ -9,6 +9,10 @@
 		--pink: #ef4f9f;
 		--ink: #111111;
 		--leaf: #2ecc40;
+		--paper-rgb: 239 239 239;
+		--pink-rgb: 239 79 159;
+		--ink-rgb: 17 17 17;
+		--leaf-rgb: 46 204 64;
 	}
 
 	html {

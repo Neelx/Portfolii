@@ -8,7 +8,7 @@ import { GitHubActivity } from "./components/github-activity";
 import { PixelCloud, PixelEdge, PixelFlower, PixelIcon, type PixelIconName } from "./components/pixel";
 import type { LogoInfo } from "./components/chrome-logo";
 import { featuredWorks } from "./data/featured-works";
-import { communities, experiences, shoutout, site, socials, stack } from "./data/site";
+import { experiences, shoutout, site, socials, stack } from "./data/site";
 
 // WebGL only runs in the browser
 const ChromeLogo = dynamic(() => import("./components/chrome-logo"), {
@@ -187,9 +187,9 @@ export default function Home() {
 				</Reveal>
 				<div className="mx-auto mt-16 grid max-w-5xl grid-cols-3 gap-4">
 					{[
-						["04", "featured builds"],
-						["03", "teams shipped with"],
-						["02", "communities"],
+						[String(featuredWorks.length).padStart(2, "0"), "featured builds"],
+						[String(experiences.length).padStart(2, "0"), "teams shipped with"],
+						[String(stack.length).padStart(2, "0"), "tools in my stack"],
 					].map(([n, l], i) => (
 						<Reveal key={l} delay={i * 100}>
 							<div className="font-pixel text-5xl md:text-7xl leading-none">{n}</div>
@@ -312,22 +312,8 @@ export default function Home() {
 					))}
 				</ol>
 
-				<div className="mt-16 grid md:grid-cols-12 gap-10">
-					<div className="md:col-span-4">
-						<div className="label mb-4">communities</div>
-						<ul className="space-y-3 body-caps normal-case text-[15px]">
-							{communities.map((c) => (
-								<li key={c} className="flex items-center gap-3">
-									<span className="inline-block h-2 w-2 bg-pink" />
-									{c}
-								</li>
-							))}
-						</ul>
-					</div>
-					<div className="md:col-span-8">
-						<div className="label mb-4">github activity</div>
-						<GitHubActivity username={site.github} />
-					</div>
+				<div className="mt-20">
+					<GitHubActivity username={site.github} />
 				</div>
 			</section>
 
@@ -388,8 +374,8 @@ export default function Home() {
 							<a
 								key={s.label}
 								href={s.href}
-								target="_blank"
-								rel="noreferrer"
+								// email opens the mail app directly; a new tab would just sit blank
+								{...(s.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noreferrer" })}
 								className="border-2 border-ink bg-paper px-4 py-3 font-pixel text-xl shadow-[4px_4px_0_#111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#111]"
 							>
 								{s.label.toLowerCase()} ↗

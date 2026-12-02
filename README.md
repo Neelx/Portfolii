@@ -19,11 +19,7 @@ pnpm install
 pnpm dev
 ```
 
-Create `.env.local` with:
-
-```
-GITHUB_TOKEN=   # GitHub personal access token (read:user) for the contributions graph
-```
+No environment variables are needed. The GitHub graph reads your public contribution calendar directly.
 
 ## Where things live
 
