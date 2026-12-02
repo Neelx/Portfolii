@@ -179,10 +179,11 @@ export default function Home() {
 				<Reveal className="relative mx-auto max-w-4xl">
 					<p className="body-caps text-[15px] md:text-[17px] text-justify">
 						I turn caffeine into commits, mockups into code, and deadlines into creative excuses. Right now I&apos;m a
-						software engineer at Eklogi Consulting. Before that I was the founding engineer at 20s Developers,
-						laying the technical groundwork for products and the team behind them. I build full-stack web apps
-						with Next.js, TypeScript and AI, and I care about interfaces that feel fast and the systems underneath
-						that keep them that way.
+						software engineer at Eklogi Consulting, building cloud-native full-stack applications on AWS. Before
+						that I was the founding engineer at 20s Developers, laying the technical groundwork for products and the
+						team behind them. I work across the whole stack, from Java and Spring Boot services to Next.js
+						front-ends, and I care about interfaces that feel fast and the systems underneath that keep them that
+						way.
 					</p>
 				</Reveal>
 				<div className="mx-auto mt-16 grid max-w-5xl grid-cols-3 gap-4">
