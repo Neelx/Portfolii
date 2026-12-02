@@ -44,11 +44,7 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 	},
 	icons: {
-		icon: [
-			{ url: "/favicon.ico", sizes: "any" },
-			{ url: "/favicon.png", type: "image/png" },
-		],
-		apple: "/apple-icon.png",
+		shortcut: "/favicon.png",
 	},
 };
 
