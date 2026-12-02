@@ -5,7 +5,6 @@ import "@fontsource/pixelify-sans/700.css";
 import "@fontsource/silkscreen/400.css";
 import "../global.css";
 import { Metadata } from "next";
-import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://www.neelx.live"),
@@ -52,9 +51,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="en">
-			<head>
-				<Analytics />
-			</head>
 			<body className="grid-paper min-h-screen font-sans text-ink antialiased">{children}</body>
 		</html>
 	);

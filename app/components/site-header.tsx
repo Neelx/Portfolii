@@ -22,7 +22,7 @@ export function SiteHeader() {
 	return (
 		<header
 			className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
-				scrolled ? "bg-paper/90 backdrop-blur-sm border-b-2 border-ink" : "bg-transparent"
+				scrolled ? "bg-paper/95 border-b-2 border-ink" : "bg-transparent"
 			}`}
 		>
 			<div className="flex items-center justify-between gap-4 px-5 md:px-8 py-4">

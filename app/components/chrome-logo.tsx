@@ -32,8 +32,6 @@ function useChromeMaterial() {
 				color: new THREE.Color("#e9e9ec"),
 				metalness: 1,
 				roughness: 0.06,
-				clearcoat: 1,
-				clearcoatRoughness: 0.04,
 				envMapIntensity: 1.6,
 			}),
 		[],
@@ -88,7 +86,7 @@ function Spinner({ children, active }: { children: React.ReactNode; active: bool
 
 function StudioLights() {
 	return (
-		<Environment resolution={512} frames={1}>
+		<Environment resolution={256} frames={1}>
 			<color attach="background" args={["#34343a"]} />
 			{/* big soft key from the top */}
 			<Lightformer intensity={4} position={[0, 5, -2]} rotation-x={Math.PI / 2} scale={[10, 4, 1]} />
@@ -117,6 +115,25 @@ export default function ChromeLogo({
 }) {
 	const [hasModel, setHasModel] = useState<boolean | null>(null);
 	const [index, setIndex] = useState<number | null>(null);
+	const wrap = useRef<HTMLDivElement>(null);
+	const [visible, setVisible] = useState(true);
+
+	useEffect(() => {
+		const el = wrap.current;
+		if (!el) return;
+		let inView = true;
+		const update = () => setVisible(inView && document.visibilityState === "visible");
+		const io = new IntersectionObserver(([e]) => {
+			inView = e.isIntersecting;
+			update();
+		});
+		io.observe(el);
+		document.addEventListener("visibilitychange", update);
+		return () => {
+			io.disconnect();
+			document.removeEventListener("visibilitychange", update);
+		};
+	}, []);
 
 	useEffect(() => {
 		if (hasModel === null) return;
@@ -138,9 +155,13 @@ export default function ChromeLogo({
 	}, []);
 
 	return (
-		<div className={className}>
+		<div ref={wrap} className={className}>
 			<Canvas
-				dpr={[1, 2]}
+				// cap pixel density: 1.5x looks identical on chrome, ~45% less GPU work than 2x
+				dpr={[1, 1.5]}
+				// stop rendering entirely when the hero is off-screen or the tab is hidden
+				frameloop={visible ? "always" : "never"}
+				performance={{ min: 0.6 }}
 				camera={{ position: [0, 0, 6], fov: 35 }}
 				// the 3D canvas never takes the mouse: hover is handled only by the EE letters
 				style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
