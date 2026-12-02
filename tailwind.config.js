@@ -6,10 +6,11 @@ module.exports = {
 	theme: {
 		extend: {
 			colors: {
-				paper: "var(--paper)",
-				pink: "var(--pink)",
-				ink: "var(--ink)",
-				leaf: "var(--leaf)",
+				// rgb channels so Tailwind's /opacity modifiers work (bg-pink/40 etc.)
+				paper: "rgb(var(--paper-rgb) / <alpha-value>)",
+				pink: "rgb(var(--pink-rgb) / <alpha-value>)",
+				ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+				leaf: "rgb(var(--leaf-rgb) / <alpha-value>)",
 			},
 			fontFamily: {
 				sans: ['"Inter Tight Variable"', ...defaultTheme.fontFamily.sans],

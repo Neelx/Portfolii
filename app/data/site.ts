@@ -43,10 +43,6 @@ export const experiences = [
 	},
 ];
 
-export const communities = [
-	"Member, Superteam India",
-	"Designer, PDF Mumbai (#1 Global)",
-];
 
 export const stack = [
 	// backend

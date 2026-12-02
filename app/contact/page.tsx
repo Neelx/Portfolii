@@ -27,8 +27,8 @@ export default function ContactPage() {
 					<li key={s.label}>
 						<a
 							href={s.href}
-							target="_blank"
-							rel="noreferrer"
+							// email opens the mail app directly; a new tab would just sit blank
+							{...(s.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noreferrer" })}
 							className="flex h-32 md:h-44 flex-col justify-between border-2 border-ink bg-paper p-5 shadow-[6px_6px_0_#111] transition-all hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[10px_10px_0_#111]"
 						>
 							<span className="label">{String(i + 1).padStart(2, "0")}</span>
