@@ -379,11 +379,11 @@ export default function Home() {
 			<footer id="contact" className="relative">
 				<PixelEdge seed={41} />
 				<div className="bg-pink px-5 md:px-8 pt-10 pb-8">
-					<PixelFlower className="float absolute right-[8%] top-24 w-24 md:w-36 text-ink" />
+					<PixelFlower className="float pointer-events-none absolute right-[8%] top-24 z-0 hidden w-24 md:block md:w-36" />
 					<p className="label mb-3">have a project, a role, or a gig in mind?</p>
 					<a
 						href={`mailto:${site.email}`}
-						className="block font-pixel font-normal uppercase leading-[0.9] text-[15vw] md:text-[11vw] hover:text-paper transition-colors"
+						className="relative z-10 block font-pixel font-normal uppercase leading-[0.9] text-[15vw] md:text-[11vw] hover:text-paper transition-colors"
 					>
 						say hello!
 					</a>
