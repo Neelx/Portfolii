@@ -9,16 +9,17 @@ export default function ContactPage() {
 		<main className="relative flex min-h-screen flex-col overflow-x-clip">
 			<SiteHeader />
 			<section className="relative flex-1 px-5 md:px-8 pt-32 pb-16">
-				<PixelCloud className="float absolute left-[55%] top-28 w-24 md:w-40" />
-				<PixelFlower className="spin-steps absolute right-[6%] top-[45%] w-20 md:w-32" />
-				<p className="label mb-3">have a project, a role, or a gig in mind?</p>
+				{/* decorations sit behind the text and out of its way on phones */}
+				<PixelCloud className="float pointer-events-none absolute right-[5%] top-16 z-0 w-16 md:left-[55%] md:right-auto md:top-28 md:w-40" />
+				<PixelFlower className="spin-steps pointer-events-none absolute bottom-4 right-[6%] z-0 w-16 md:bottom-auto md:top-[45%] md:w-32" />
+				<p className="label relative z-10 mb-3">have a project, a role, or a gig in mind?</p>
 				<a
 					href={`mailto:${site.email}`}
-					className="block font-pixel font-normal uppercase leading-[0.9] text-[17vw] md:text-[12vw] hover:text-pink transition-colors"
+					className="relative z-10 block font-pixel font-normal uppercase leading-[0.9] text-[17vw] md:text-[12vw] hover:text-pink transition-colors"
 				>
 					say hello!
 				</a>
-				<p className="body-caps mt-5 break-all">{site.email}</p>
+				<p className="body-caps relative z-10 mt-5 break-all">{site.email}</p>
 			</section>
 
 			<PixelEdge seed={19} />

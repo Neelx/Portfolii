@@ -14,9 +14,9 @@ export default function AboutPage() {
 		<main className="relative min-h-screen overflow-x-clip">
 			<SiteHeader />
 			<section className="relative px-5 md:px-8 pt-32 pb-16">
-				<PixelCloud className="float absolute right-[8%] top-28 w-24 md:w-36" />
+				<PixelCloud className="float pointer-events-none absolute right-[5%] top-16 z-0 w-16 md:right-[8%] md:top-28 md:w-36" />
 				<PixelFlower className="spin-steps absolute right-[4%] top-[34%] w-16 md:w-20 hidden xl:block" />
-				<h1 className="font-pixel font-normal uppercase leading-none text-[18vw] md:text-[12vw]">who am i?</h1>
+				<h1 className="relative z-10 font-pixel font-normal uppercase leading-none text-[18vw] md:text-[12vw]">who am i?</h1>
 
 				<div className="mt-12 grid md:grid-cols-12 gap-10">
 					<div className="md:col-span-3 space-y-1 label">
