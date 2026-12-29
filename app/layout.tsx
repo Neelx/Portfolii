@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 		description: "Fullstack developer building fast, polished web products.",
 		url: "https://www.neelx.live",
 		siteName: "neelx.live",
-		images: [{ url: "/og.png", width: 1920, height: 1080 }],
+		images: [{ url: "/og-neelx.jpg", width: 1200, height: 630, alt: "Neelx — Indraneel Patil" }],
 		locale: "en-US",
 		type: "website",
 	},
